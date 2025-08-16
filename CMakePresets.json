@@ -1,0 +1,41 @@
+{
+    "version": 10,
+    "cmakeMinimumRequired": {
+      "major": 3,
+      "minor": 31,
+      "patch": 0
+    },
+    "configurePresets": [
+      {
+        "name": "debug",
+        "displayName": "Ninja Debug",
+        "generator": "Ninja",
+        "binaryDir": "${sourceDir}/build/${presetName}/",
+        "cacheVariables": {
+          "CMAKE_EXPORT_COMPILE_COMMANDS":true,
+          "CMAKE_BUILD_TYPE":"Debug"
+        },
+        "environment": {}
+      },
+      {
+        "name": "release",
+        "displayName": "Ninja Release",
+        "inherits": "debug",
+        "cacheVariables": {
+          "CMAKE_BUILD_TYPE":"Release"
+        }
+      }
+    ],
+    "buildPresets": [
+      {
+        "name": "debug",
+        "displayName": "Build in Debug mode",
+        "configurePreset": "debug"
+      },
+      {
+        "name": "release",
+        "displayName": "Build in release Debug mode",
+        "configurePreset": "release"
+      }
+    ]
+  }
