@@ -9,9 +9,14 @@ find_package(Qt6 REQUIRED COMPONENTS Quick)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
+# Add the assets resources
+add_subdirectory(assets)
+
 qt_add_executable(appqt_quick_template
     main.cpp
 )
+target_link_libraries(appqt_quick_template PRIVATE assets)
+
 
 qt_add_qml_module(appqt_quick_template
     URI qt_quick_template

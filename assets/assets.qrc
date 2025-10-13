@@ -1,0 +1,23 @@
+<RCC>
+  <qresource prefix="/">
+    <file>fonts/Roboto-Regular.ttf</file>
+    <file>fonts/NotoSansJP-Black.ttf</file>
+    <file>fonts/NotoSansJP-Bold.ttf</file>
+    <file>fonts/NotoSansJP-ExtraBold.ttf</file>
+    <file>fonts/NotoSansJP-ExtraLight.ttf</file>
+    <file>fonts/NotoSansJP-Light.ttf</file>
+    <file>fonts/NotoSansJP-Medium.ttf</file>
+    <file>fonts/NotoSansJP-Regular.ttf</file>
+    <file>fonts/NotoSansJP-SemiBold.ttf</file>
+    <file>fonts/NotoSansJP-Thin.ttf</file>
+
+    <file>fonts/FormaDJRChineseSimplified.woff2</file>
+    <file>fonts/FormaDJRChineseTraditional.woff2</file>
+    <file>fonts/FormaDJRGreek.woff2</file>
+    <file>fonts/FormaDJRJapanese.woff2</file>
+    <file>fonts/FormaDJRKorean.woff2</file>
+    <file>fonts/FormaDJRUI.woff2</file>
+  </qresource>
+</RCC>
+
+

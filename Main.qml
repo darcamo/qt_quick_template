@@ -17,7 +17,7 @@ ApplicationWindow {
         Menu {
             id: contextMenu
 
-            title: "My Menu"
+            title: "My Menu$"
             MenuItem {
                 id: cutItem
                 text: "Cut"
@@ -47,6 +47,12 @@ ApplicationWindow {
             color: "#11FF0000"
         }
 
+        Text {
+            anchors.centerIn: parent
+            text: "日本語"
+            font.pixelSize: 40
+        }
+        
         // Handle Esc key to quit the application
         Keys.onPressed: event => {
             console.log(event);
