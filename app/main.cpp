@@ -48,17 +48,6 @@ int main(int argc, char *argv[]) {
         std::cout << "Font loaded successfully with ID: " << res << std::endl;
     }
 
-    // Add Noto fonts
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-Black.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-Bold.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-ExtraBold.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-ExtraLight.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-Light.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-Medium.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-Regular.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-SemiBold.ttf");
-    // QFontDatabase::addApplicationFont(":/fonts/NotoSansJP-Thin.ttf");
-
     QFontDatabase::addApplicationFont(":/fonts/FormaDJRChineseSimplified.woff2");
     QFontDatabase::addApplicationFont(":/fonts/FormaDJRChineseTraditional.woff2");
     QFontDatabase::addApplicationFont(":/fonts/FormaDJRGreek.woff2");
@@ -66,7 +55,7 @@ int main(int argc, char *argv[]) {
     QFontDatabase::addApplicationFont(":/fonts/FormaDJRKorean.woff2");
     QFontDatabase::addApplicationFont(":/fonts/FormaDJRUI.woff2");
 
-    printFontsInDatabase();
+    // printFontsInDatabase();
 
     // QFont defaultFont = QFont("Z003", 16);
     QFont defaultFont = QFont("Roboto", 12);
@@ -76,7 +65,8 @@ int main(int argc, char *argv[]) {
     std::cout << "Using font family " << info.family().toStdString() << std::endl;
 
     std::cout << "xxxxxxxxxx Resources - Start xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
-    printResources(":/", {":/qt-project.org/", ":/qt/", ":/qpdf/"});
+    // printResources(":/", {":/qt-project.org/", ":/qt/", ":/qpdf/"});
+    printResources(":/", {":/qt-project.org/"});
     std::cout << "xxxxxxxxxx Resources - End xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
     // printResources();
 
@@ -84,7 +74,9 @@ int main(int argc, char *argv[]) {
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
-    engine.loadFromModule("qt_quick_template", "Main");
+    engine.addImportPath(":/qt/qml/");
+    // engine.loadFromModule("app", "Main");
+    engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
 
     QString testString = "日本語";
 

@@ -12,8 +12,9 @@
         "generator": "Ninja",
         "binaryDir": "${sourceDir}/build/${presetName}/",
         "cacheVariables": {
-          "CMAKE_EXPORT_COMPILE_COMMANDS":true,
-          "CMAKE_BUILD_TYPE":"Debug"
+          "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+          "CMAKE_BUILD_TYPE":"Debug",
+          "CMAKE_PREFIX_PATH": "~/Qt/6.10.1/gcc_64/"
         },
         "environment": {}
       },

@@ -1,5 +1,8 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
+
+import Components
 
 ApplicationWindow {
     width: 640
@@ -8,11 +11,11 @@ ApplicationWindow {
     title: qsTr("Hello World")
 
     property bool someCondition: false
-    
+
     function dobra(x) {
         return 2 * x;
     }
-    
+
     menuBar: MenuBar {
         Menu {
             id: contextMenu
@@ -32,31 +35,43 @@ ApplicationWindow {
             MenuSeparator {}
             MenuItem {
                 text: "Exit"
-                onClicked: Qt.quit();
+                onClicked: Qt.quit()
             }
         }
     }
 
     Item {
+        id: theItem
         anchors.fill: parent
         focus: true
-        id: theItem
 
         Rectangle {
             anchors.fill: parent
             color: "#11FF0000"
         }
 
-        Text {
-            anchors.centerIn: parent
-            text: "日本語"
-            font.pixelSize: 40
+        ColumnLayout {
+            anchors.fill: parent
+            Text {
+                id: theText
+                text: "日本語"
+                font.pixelSize: 40
+                Layout.alignment: Qt.AlignHCenter
+            }
+            CustomButtom {
+                text: "Click me!"
+                Layout.alignment: Qt.AlignHCenter
+                onClicked: {
+                    console.log("You clicked me!");
+                    Qt.quit();
+                }
+            }
         }
-        
+
         // Handle Esc key to quit the application
         Keys.onPressed: event => {
             console.log(event);
-            if (event.key == Qt.Key_Q) {
+            if (event.key === Qt.Key_Q) {
                 Qt.quit();
                 //event.accepted = true;
             }
