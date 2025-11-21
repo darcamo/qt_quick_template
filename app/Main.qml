@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 import Components
+import Reloader
 
 ApplicationWindow {
     width: 640
@@ -52,12 +53,13 @@ ApplicationWindow {
 
         ColumnLayout {
             anchors.fill: parent
-            Text {
-                id: theText
-                text: "日本語"
-                font.pixelSize: 40
+            LivePreview {
+                id: livePreview
                 Layout.alignment: Qt.AlignHCenter
+
+                filePath: "file://home/darlan/git_files/qt_quick_template/app/Circle.qml"
             }
+
             CustomButtom {
                 text: "Click me!"
                 Layout.alignment: Qt.AlignHCenter
@@ -65,6 +67,9 @@ ApplicationWindow {
                     console.log("You clicked me!");
                     Qt.quit();
                 }
+            }
+            Text {
+                text: "Dimension: %1 x %2".arg(livePreview.width).arg(livePreview.height)
             }
         }
 

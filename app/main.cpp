@@ -64,22 +64,20 @@ int main(int argc, char *argv[]) {
     std::cout << "Is exact match? " << info.exactMatch() << std::endl;
     std::cout << "Using font family " << info.family().toStdString() << std::endl;
 
-    std::cout << "xxxxxxxxxx Resources - Start xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
+    // std::cout << "xxxxxxxxxx Resources - Start xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
     // printResources(":/", {":/qt-project.org/", ":/qt/", ":/qpdf/"});
-    printResources(":/", {":/qt-project.org/"});
-    std::cout << "xxxxxxxxxx Resources - End xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
-    // printResources();
+    // printResources(":/", {":/qt-project.org/", ":/qpdf/"});
+    // std::cout << "xxxxxxxxxx Resources - End xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
 
     QQmlApplicationEngine engine;
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
-    engine.addImportPath(":/qt/qml/");
-    // engine.loadFromModule("app", "Main");
-    engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
+    // engine.addImportPath(":/qt/qml/");
+    engine.loadFromModule("app", "Main");
+    // engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
 
     QString testString = "日本語";
 
     return app.exec();
-    // return 0;
 }

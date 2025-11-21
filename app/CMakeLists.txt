@@ -1,5 +1,5 @@
 qt_add_executable(appqt_quick_template main.cpp)
-target_link_libraries(appqt_quick_template PRIVATE components assets Qt6::Quick)
+target_link_libraries(appqt_quick_template PRIVATE components reloader assets Qt6::Quick)
 
 qt_add_qml_module(
   appqt_quick_template
@@ -14,6 +14,7 @@ qt_add_qml_module(
   # QtQuick.Layouts
   DEPENDENCIES  # Add modules you import to help with linting
   TARGET components
+  TARGET reloader
   QML_FILES
   Main.qml
 )
