@@ -60,7 +60,13 @@ ApplicationWindow {
                 filePath: "file://home/darlan/git_files/qt_quick_template/app/Circle.qml"
             }
 
-            CustomButtom {
+            TryCustomButton {
+                id: tryCustomButton
+                // Layout.preferredWidth: 300
+                // Layout.preferredHeight: 80
+            }
+
+            CustomButton {
                 text: "Click me!"
                 Layout.alignment: Qt.AlignHCenter
                 onClicked: {

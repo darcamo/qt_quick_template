@@ -9,6 +9,8 @@
 # On the other hand, if "components" is a static library, then the executable target must link with both the "components" and 
 # add_library(components STATIC)
 
+set(CMAKE_FOLDER "Components QML Module")
+
 qt_add_qml_module(
   components  # Name of the target that will be created (a "<name>plugin" target will also be created)
   URI
@@ -21,7 +23,7 @@ qt_add_qml_module(
   # OPTIONAL_IMPORTS  # Add here other modules you import helps with linting
   # QtQuick
   QML_FILES
-  CustomButtom.qml
+  CustomButton.qml
 )
 
 install(

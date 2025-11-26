@@ -66,7 +66,7 @@ int main(int argc, char *argv[]) {
 
     // std::cout << "xxxxxxxxxx Resources - Start xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
     // printResources(":/", {":/qt-project.org/", ":/qt/", ":/qpdf/"});
-    // printResources(":/", {":/qt-project.org/", ":/qpdf/"});
+    printResources(":/", {":/qt-project.org/", ":/qpdf/"});
     // std::cout << "xxxxxxxxxx Resources - End xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" << std::endl;
 
     QQmlApplicationEngine engine;
@@ -74,7 +74,8 @@ int main(int argc, char *argv[]) {
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
     // engine.addImportPath(":/qt/qml/");
-    engine.loadFromModule("app", "Main");
+    // engine.loadFromModule("app", "Main");
+    engine.loadFromModule("app", "TryCustomButton");
     // engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
 
     QString testString = "日本語";

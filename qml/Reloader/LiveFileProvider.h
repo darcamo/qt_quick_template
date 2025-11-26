@@ -25,7 +25,7 @@ public:
 
     QUrl filePath() const;
     QString errorText() const;
-    void setFilePath(const QUrl &url);
+    void setFilePath(QUrl url);
     bool isValid() const;
 
     Q_INVOKABLE void refresh();

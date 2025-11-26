@@ -6,7 +6,7 @@ AbstractButton {
     padding: 10
 
     background: Rectangle {
-        color: "gray"
+        color: root.down ? "blue" : root.hovered ? "red" : "gray"
         radius: 5
     }
 
@@ -14,5 +14,8 @@ AbstractButton {
         id: text
         text: root.text
         color: "white"
+
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
     }
 }

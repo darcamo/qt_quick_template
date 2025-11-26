@@ -1,8 +1,10 @@
 import QtQuick 2.9
 
+import Components
+
 Rectangle {
-    width: 300
-    height: 300
+    implicitWidth: 300
+    implicitHeight: 300
     radius: width / 2
 
     color: "GoldenRod"

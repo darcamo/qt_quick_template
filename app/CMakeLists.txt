@@ -1,6 +1,8 @@
 qt_add_executable(appqt_quick_template main.cpp)
 target_link_libraries(appqt_quick_template PRIVATE components reloader assets Qt6::Quick)
 
+set_target_properties(appqt_quick_template PROPERTIES FOLDER "app")
+
 qt_add_qml_module(
   appqt_quick_template
   URI
@@ -17,6 +19,7 @@ qt_add_qml_module(
   TARGET reloader
   QML_FILES
   Main.qml
+  TryCustomButton.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1. If

@@ -8,8 +8,6 @@ bool urlIsValid(const QUrl& url) { return url.isValid() && QFile(url.toLocalFile
 LiveFileProvider::LiveFileProvider() {
     connect(&m_fileSystemWatcher, &QFileSystemWatcher::fileChanged, this, [this](const QString& path) {
         Q_UNUSED(path)
-        //     m_engine->clearComponentCache();
-        // emit filePathChanged();
         qDebug() << "File " + path + " changed!";
         refresh();
     });
@@ -25,7 +23,13 @@ QUrl LiveFileProvider::filePath() const {
 
 QString LiveFileProvider::errorText() const { return m_errorText; }
 
-void LiveFileProvider::setFilePath(const QUrl& url) {
+void LiveFileProvider::setFilePath(QUrl url) {
+    if(url.isEmpty()) return;
+
+    if(url.scheme().isEmpty()) {
+        url.setScheme("file");
+    }
+
     if(m_url == url) {
         return;
     }

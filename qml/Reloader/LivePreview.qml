@@ -6,9 +6,12 @@ Item {
 
     readonly property bool isValid: liveFileProvider.isValid
     required property string filePath
+    property alias item: _loader.item
     
     implicitWidth: isValid ? _loader.implicitWidth : errorText.implicitWidth
     implicitHeight: isValid ? _loader.implicitHeight : errorText.implicitHeight
+
+    signal loaded
     
     LiveFileProvider {
         id: liveFileProvider
@@ -27,7 +30,10 @@ Item {
     
     Loader {
         id: _loader
-        anchors.centerIn: parent
+        anchors.fill: parent
+        // anchors.centerIn: parent
         source: liveFileProvider.filePath
+
+        onLoaded: root.loaded()
     }
 }

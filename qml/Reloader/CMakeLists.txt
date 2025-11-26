@@ -1,4 +1,6 @@
 
+set(CMAKE_FOLDER "Reloader QML Module")
+
 # set(QT_QML_NO_CACHEGEN TRUE)
 set(CMAKE_AUTOMOC ON)
 
