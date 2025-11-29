@@ -4,44 +4,56 @@ import QtQuick.Controls
 
 import Reloader
 
-ApplicationWindow {
+BasePage {
     id: root
 
-    width: 640
-    height: 480
-    visible: true
-    title: "Custom Button"
+    filePath: "/home/darlan/git_files/qt_quick_template/qml/Components/CustomButton.qml"
 
-    ColumnLayout {
-        anchors.fill: parent
-        LivePreview {
-            id: livePreview
-            Layout.alignment: Qt.AlignHCenter
+    onLoaded: {
+        // Modify the property of the loaded component
+        if (root.item) {
+            item.text = Qt.binding(function () {
+                return tf.text;
+            });
+            // We need to use the `connect` method of a signal
+            item.clicked.connect(() => console.log("The live button was clicked"));
 
-            // Note: It needs to be an absolute path
-            filePath: "/home/darlan/git_files/qt_quick_template/qml/Components/CustomButton.qml"
+            item.padding = Qt.binding(function () {
+                return paddingControl.value;
+            });
+        }
+    }
 
-            property string text: tf.text
+    controls: ColumnLayout {
+        anchors.right: parent.right
 
-            onLoaded: {
-                // Modify the property of the loaded component
-                if (livePreview.item) {
-                    // livePreview.item.text = "The text";
-                    item.text = Qt.binding(function () {
-                        return livePreview.text; // This creates a binding to `dynamicText`
-                    });
-                }
+        RowLayout {
+            Text {
+                text: "Padding: %1".arg(paddingControl.value)
+            }
+            Slider {
+                id: paddingControl
+                from: 0
+                to: 30
+                value: 10
+                stepSize: 1
             }
         }
-
-        ColumnLayout {
-            // text:
+        TextField {
+            id: tf
+            text: "Button Text"
             Layout.fillWidth: true
-            Layout.fillHeight: true
-            TextField {
-                id: tf
-                text: "Button Text"
-            }
+            Layout.alignment: Qt.AlignBottom
+        }
+        Button {
+            text: "Toggle Theme"
+            onClicked: console.log("Theme was toggled")
+            Layout.fillWidth: true
+            // Layout.alignment: Qt.AlignTop
+        }
+        Text {
+            text: "Item Dimensions: %1 x %2".arg(root.item.width).arg(root.item.height)
+            Layout.alignment: Qt.AlignTop
         }
     }
 }

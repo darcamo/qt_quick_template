@@ -75,8 +75,8 @@ int main(int argc, char *argv[]) {
         Qt::QueuedConnection);
     // engine.addImportPath(":/qt/qml/");
     // engine.loadFromModule("app", "Main");
-    engine.loadFromModule("app", "TryCustomButton");
-    // engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
+    // engine.loadFromModule("app", "TryCustomButton");
+    engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
 
     QString testString = "日本語";
 

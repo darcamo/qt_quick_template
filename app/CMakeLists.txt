@@ -19,6 +19,7 @@ qt_add_qml_module(
   TARGET reloader
   QML_FILES
   Main.qml
+  BasePage.qml
   TryCustomButton.qml
 )
 
