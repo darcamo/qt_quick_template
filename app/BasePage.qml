@@ -43,7 +43,6 @@ Item {
 
         Component.onCompleted: {
             if (root.controls) {
-                console.log("DARLAN CONTROLS CHANGED");
                 root.controls.parent = controlsParent;
             }
         }

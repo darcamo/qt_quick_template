@@ -31,7 +31,6 @@ Item {
     Loader {
         id: _loader
         anchors.fill: parent
-        // anchors.centerIn: parent
         source: liveFileProvider.filePath
 
         onLoaded: root.loaded()
