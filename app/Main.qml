@@ -17,7 +17,8 @@ ApplicationWindow {
     visible: true
     title: qsTr("Hello World")
 
-    property bool showBackground: true
+    property bool showBackground: false
+    property bool showBox: false
 
     leftPadding: 10
     rightPadding: 10
@@ -63,44 +64,73 @@ ApplicationWindow {
 
             TryCustomButton {
                 id: tryCustomButton
+                showBox: root.showBox
                 Layout.fillWidth: true
+                Layout.fillHeight: true
                 Layout.alignment: Qt.AlignVCenter
+                visible: componentCb.currentText === "TryCustomButton"
+            }
+
+            TryIconButton {
+                id: tryIconButtonComponent
+                showBox: root.showBox
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.alignment: Qt.AlignVCenter
+                visible: componentCb.currentText === "TryIconButton"
             }
 
             RowLayout {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignBottom
 
-                Text {
-                    text: "Main: %1 x %2\n".arg(root.width).arg(root.height) //
-                    + "Content Item: %1 x %2".arg(root.contentItem.width).arg(root.contentItem.height) //
-                    + "\ntryCustomButton: %1 x %2".arg(tryCustomButton.width).arg(tryCustomButton.height) //
-                    + "\ntryCustomButton Item: %1 x %2".arg(tryCustomButton.item.width).arg(tryCustomButton.item.height) //
-                    + "\ntryCustomButton Controls: %1 x %2".arg(tryCustomButton.controls.width).arg(tryCustomButton.controls.height)
-                    font.pointSize: 6
+                // Text {
+                //     text: "Main: %1 x %2\n".arg(root.width).arg(root.height) //
+                //     + "Content Item: %1 x %2".arg(root.contentItem.width).arg(root.contentItem.height) //
+                //     + "\ntryComponent: %1 x %2".arg(tryComponent.width).arg(tryComponent.height) //
+                //     // + "\ntryComponent Item: %1 x %2".arg(tryComponent.item.width).arg(tryComponent.item.height) //
+                //     // + "\ntryComponent Controls: %1 x %2".arg(tryComponent.controls.width).arg(tryComponent.controls.height)
+                //     font.pointSize: 6
+                // }
+
+                ComboBox {
+                    id: componentCb
+                    Layout.preferredWidth: 200
+                    Layout.preferredHeight: backgroundButton.height
+                    model: ["TryCustomButton", "TryIconButton"]
                 }
 
                 Button {
+                    text: "Previous"
+                    onClicked: componentCb.currentIndex = componentCb.currentIndex === 0 ? componentCb.model.length - 1 : componentCb.currentIndex - 1
+                }
+
+                Button {
+                    text: "Next"
+                    onClicked: componentCb.currentIndex = (componentCb.currentIndex + 1) % componentCb.model.length
+                }
+
+                Button {
+                    id: backgroundButton
                     text: "Background"
                     onClicked: {
                         root.showBackground = !root.showBackground;
                     }
                 }
-            }
 
-            // CustomButton {
-            //     text: "Click me!"
-            //     Layout.alignment: Qt.AlignHCenter
-            //     onClicked: {
-            //         console.log("You clicked me!");
-            //         Qt.quit();
-            //     }
-            // }
+                Button {
+                    id: showBoxBt
+                    text: "Toggle box"
+                    onClicked: {
+                        root.showBox = !root.showBox;
+                    }
+                }
+            }
         }
 
         // Handle Esc key to quit the application
         Keys.onPressed: event => {
-            console.log(event);
+            // console.log(event);
             if (event.key === Qt.Key_Q) {
                 Qt.quit();
                 //event.accepted = true;
@@ -109,7 +139,6 @@ ApplicationWindow {
     }
 
     background: Rectangle {
-        // color: "blue"
         color: "#11FF0000"
         visible: root.showBackground
     }

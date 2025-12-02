@@ -21,6 +21,7 @@ qt_add_qml_module(
   Main.qml
   BasePage.qml
   TryCustomButton.qml
+  TryIconButton.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1. If

@@ -24,6 +24,7 @@ qt_add_qml_module(
   # QtQuick
   QML_FILES
   CustomButton.qml
+  IconButton.qml
 )
 
 install(

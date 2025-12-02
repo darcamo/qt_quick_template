@@ -16,7 +16,7 @@ BasePage {
                 return tf.text;
             });
             // We need to use the `connect` method of a signal
-            item.clicked.connect(() => console.log("The live button was clicked"));
+            item.clicked.connect(() => root.messagesTf.text = "The live button was clicked in %1".arg(new Date().toTimeString()));
 
             item.padding = Qt.binding(function () {
                 return paddingControl.value;
@@ -25,8 +25,6 @@ BasePage {
     }
 
     controls: ColumnLayout {
-        anchors.right: parent.right
-
         RowLayout {
             Text {
                 text: "Padding: %1".arg(paddingControl.value)
@@ -35,7 +33,7 @@ BasePage {
                 id: paddingControl
                 from: 0
                 to: 30
-                value: 10
+                value: item.padding
                 stepSize: 1
             }
         }
@@ -44,16 +42,6 @@ BasePage {
             text: "Button Text"
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignBottom
-        }
-        Button {
-            text: "Toggle Theme"
-            onClicked: console.log("Theme was toggled")
-            Layout.fillWidth: true
-            // Layout.alignment: Qt.AlignTop
-        }
-        Text {
-            text: "Item Dimensions: %1 x %2".arg(root.item.width).arg(root.item.height)
-            Layout.alignment: Qt.AlignTop
         }
     }
 }
