@@ -48,7 +48,7 @@ Item {
                         visible: root.showBox
                     }
                 }
-                Text {
+                Label {
                     text: livePreview.item ? "Dimensions: %1x %2".arg(livePreview.item.width).arg(livePreview.item.height) : "Invalid Component"
                 }
             }
@@ -79,7 +79,7 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            Text {
+            Label {
                 text: "Messages"
             }
             TextArea {

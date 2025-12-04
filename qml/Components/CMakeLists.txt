@@ -7,7 +7,7 @@
 # MUST LINK only with the "components" shared library.
 #
 # On the other hand, if "components" is a static library, then the executable target must link with both the "components" and 
-# add_library(components STATIC)
+add_library(components STATIC)
 
 set(CMAKE_FOLDER "Components QML Module")
 

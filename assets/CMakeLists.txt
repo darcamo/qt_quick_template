@@ -1,17 +1,16 @@
 
+qt_add_library(assets STATIC)
 
-qt_add_library(assets)
-qt_add_resources(ASSETS
-    assets.qrc
-)
-target_sources(assets
-    PRIVATE
-    ${ASSETS}
+qt_add_resources(
+  assets "fonts"
+  # PREFIX "/fonts"
+  FILES
+  fonts/Roboto-Regular.ttf
 )
 
-# qt_add_resources(
-#     appqt_quick_template "fonts"
-#     PREFIX "/fonts"
-#     FILES
-#     fonts/Roboto-Regular.ttf
-# )
+qt_add_resources(
+  assets "icons"
+  # PREFIX "/icons"
+  FILES
+  icons/user.svg
+)

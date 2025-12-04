@@ -84,7 +84,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignBottom
 
-                // Text {
+                // Label {
                 //     text: "Main: %1 x %2\n".arg(root.width).arg(root.height) //
                 //     + "Content Item: %1 x %2".arg(root.contentItem.width).arg(root.contentItem.height) //
                 //     + "\ntryComponent: %1 x %2".arg(tryComponent.width).arg(tryComponent.height) //
@@ -101,13 +101,15 @@ ApplicationWindow {
                 }
 
                 Button {
+                    id: previousButton
                     text: "Previous"
-                    onClicked: componentCb.currentIndex = componentCb.currentIndex === 0 ? componentCb.model.length - 1 : componentCb.currentIndex - 1
+                    onClicked: root.previousComponent()
                 }
 
                 Button {
+                    id: nextButton
                     text: "Next"
-                    onClicked: componentCb.currentIndex = (componentCb.currentIndex + 1) % componentCb.model.length
+                    onClicked: root.nextComponent()
                 }
 
                 Button {
@@ -135,11 +137,25 @@ ApplicationWindow {
                 Qt.quit();
                 //event.accepted = true;
             }
+            if (event.key === Qt.Key_Right || event.key === Qt.Key_Up) {
+                root.nextComponent();
+            }
+            if (event.key === Qt.Key_Left || event.key === Qt.Key_Down) {
+                root.previousComponent();
+            }
         }
     }
 
     background: Rectangle {
         color: "#11FF0000"
         visible: root.showBackground
+    }
+
+    function nextComponent() {
+        componentCb.currentIndex = (componentCb.currentIndex + 1) % componentCb.model.length;
+    }
+
+    function previousComponent() {
+        componentCb.currentIndex = componentCb.currentIndex === 0 ? componentCb.model.length - 1 : componentCb.currentIndex - 1;
     }
 }

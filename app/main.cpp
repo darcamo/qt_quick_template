@@ -48,13 +48,6 @@ int main(int argc, char *argv[]) {
         std::cout << "Font loaded successfully with ID: " << res << std::endl;
     }
 
-    QFontDatabase::addApplicationFont(":/fonts/FormaDJRChineseSimplified.woff2");
-    QFontDatabase::addApplicationFont(":/fonts/FormaDJRChineseTraditional.woff2");
-    QFontDatabase::addApplicationFont(":/fonts/FormaDJRGreek.woff2");
-    QFontDatabase::addApplicationFont(":/fonts/FormaDJRJapanese.woff2");
-    QFontDatabase::addApplicationFont(":/fonts/FormaDJRKorean.woff2");
-    QFontDatabase::addApplicationFont(":/fonts/FormaDJRUI.woff2");
-
     // printFontsInDatabase();
 
     // QFont defaultFont = QFont("Z003", 16);
