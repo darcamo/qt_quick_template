@@ -21,3 +21,11 @@ qt_add_qml_module(
   QML_FILES
     LivePreview.qml
 )
+
+install(
+  TARGETS
+  reloader
+  BUNDLE DESTINATION .
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
