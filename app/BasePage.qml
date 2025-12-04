@@ -49,7 +49,7 @@ Item {
                     }
                 }
                 Text {
-                    text: "Dimensions: %1x %2".arg(livePreview.item.width).arg(livePreview.item.height)
+                    text: livePreview.item ? "Dimensions: %1x %2".arg(livePreview.item.width).arg(livePreview.item.height) : "Invalid Component"
                 }
             }
 

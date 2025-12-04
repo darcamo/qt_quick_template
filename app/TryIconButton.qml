@@ -31,8 +31,9 @@ BasePage {
                 id: paddingControl
                 from: 0
                 to: 50
-                value: item.padding
+                value: root.item ? root.item.padding : 0
                 stepSize: 1
+                enabled: root.item
             }
         }
     }

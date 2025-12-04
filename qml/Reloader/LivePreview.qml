@@ -7,17 +7,17 @@ Item {
     readonly property bool isValid: liveFileProvider.isValid
     required property string filePath
     property alias item: _loader.item
-    
+
     implicitWidth: isValid ? _loader.implicitWidth : errorText.implicitWidth
     implicitHeight: isValid ? _loader.implicitHeight : errorText.implicitHeight
 
     signal loaded
-    
+
     LiveFileProvider {
         id: liveFileProvider
         filePath: root.filePath
 
-        onFilePathChanged: {
+        onFileUriChanged: {
             EngineUtils.clearQmlCache();
         }
     }
@@ -27,11 +27,11 @@ Item {
         text: liveFileProvider.errorText
         visible: !liveFileProvider.isValid
     }
-    
+
     Loader {
         id: _loader
         anchors.fill: parent
-        source: liveFileProvider.filePath
+        source: liveFileProvider.fileUri
 
         onLoaded: root.loaded()
     }

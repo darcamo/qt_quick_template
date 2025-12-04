@@ -13,9 +13,9 @@ LiveFileProvider::LiveFileProvider() {
     });
 }
 
-QUrl LiveFileProvider::filePath() const {
-    // The trick is to pass a parameter ("the ?t<number>" part) to the file URL just to avoid the QML cache from getting
-    // in the way of realoding from the disk root.counter++;
+QString LiveFileProvider::filePath() const { return m_filePath; }
+
+QUrl LiveFileProvider::fileUri() const {
     if(!m_url.isValid()) return QUrl("");
 
     return QUrl(m_url.toString() + QString("?t%1").arg(m_counter));
@@ -23,18 +23,40 @@ QUrl LiveFileProvider::filePath() const {
 
 QString LiveFileProvider::errorText() const { return m_errorText; }
 
-void LiveFileProvider::setFilePath(QUrl url) {
+// TODO Add unittests for this class
+void LiveFileProvider::setFilePath(QString filePath) {
+    if(m_filePath == filePath) {
+        return;
+    }
+
+    m_filePath = filePath;
+    emit filePathChanged();
+
+    if(filePath.isEmpty()) {
+        setErrorText("File path is empty!");
+        setFileUri(QUrl(""));
+        return;
+    }
+
+    if(!QFile::exists(filePath)) {
+        setErrorText(QString("File '%1' does not exist!").arg(filePath));
+        setFileUri(QUrl(""));
+        return;
+    }
+
+    QUrl url = QUrl::fromLocalFile(filePath);
+    url.setScheme("file");
+    setFileUri(url);
+}
+
+void LiveFileProvider::setFileUri(QUrl url) {
     if(url.isEmpty()) return;
 
-    if(url.scheme().isEmpty()) {
-        url.setScheme("file");
-    }
+    assert(!url.scheme().isEmpty());
 
     if(m_url == url) {
         return;
     }
-
-    m_errorText = "";
 
     // Stop watching the previous file, since we will start watching a different one
     if(urlIsValid(m_url)) {
@@ -49,16 +71,24 @@ void LiveFileProvider::setFilePath(QUrl url) {
 
     } else {
         qDebug() << "URL " + url.toString() + " does not correspond to an existing file";
-        m_errorText = QString("URL '%1' is not valid!").arg(url.toString());
-        m_url       = "";
+        m_url = "";
     }
 
-    emit filePathChanged();
+    emit fileUriChanged();
+}
+
+void LiveFileProvider::setErrorText(QString errorText) {
+    if(m_errorText == errorText) {
+        return;
+    }
+
+    m_errorText = errorText;
+    emit errorTextChanged();
 }
 
 bool LiveFileProvider::isValid() const { return urlIsValid(m_url); }
 
 void LiveFileProvider::refresh() {
     m_counter++;
-    emit filePathChanged();
+    emit fileUriChanged();
 }

@@ -12,8 +12,8 @@ class EngineUtils : public QObject {
 public:
     Q_INVOKABLE void clearQmlCache();
 
-    static EngineUtils *create(QQmlEngine *qmlEngine, QJSEngine *);
-    
+    static EngineUtils *create(QQmlEngine *qmlEngine, QJSEngine * = nullptr);
+
 protected:
     explicit EngineUtils(QQmlEngine *engine, QObject *parent = nullptr);
 

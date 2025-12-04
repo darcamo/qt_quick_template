@@ -14,27 +14,37 @@
 class LiveFileProvider : public QObject {
     Q_OBJECT;
 
-    Q_PROPERTY(QUrl filePath READ filePath WRITE setFilePath NOTIFY filePathChanged)
+    Q_PROPERTY(QUrl fileUri READ fileUri NOTIFY fileUriChanged)
+    Q_PROPERTY(QString filePath READ filePath WRITE setFilePath NOTIFY filePathChanged)
     Q_PROPERTY(bool isValid READ isValid NOTIFY filePathChanged)
-    Q_PROPERTY(QString errorText READ errorText NOTIFY filePathChanged)
+    Q_PROPERTY(QString errorText READ errorText NOTIFY errorTextChanged)
 
     QML_ELEMENT;
 
 public:
     LiveFileProvider();
 
-    QUrl filePath() const;
+    QUrl fileUri() const;
+    QString filePath() const;
     QString errorText() const;
-    void setFilePath(QUrl url);
+    void setFilePath(QString url);
+    // void setFilePath(QUrl url);
     bool isValid() const;
 
     Q_INVOKABLE void refresh();
 
 signals:
     void filePathChanged();
+    void fileUriChanged();
+    void errorTextChanged();
 
+protected:
+    void setFileUri(QUrl url);
+    void setErrorText(QString errorText);
+    
 private:
     QQmlEngine *engine             = nullptr;
+    QString m_filePath             = "";
     QUrl m_url                     = QUrl("");
     QString m_errorText            = "";
     mutable unsigned int m_counter = 0;
