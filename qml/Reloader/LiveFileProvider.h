@@ -41,7 +41,7 @@ signals:
 protected:
     void setFileUri(QUrl url);
     void setErrorText(QString errorText);
-    
+
 private:
     QQmlEngine *engine             = nullptr;
     QString m_filePath             = "";
@@ -50,4 +50,7 @@ private:
     mutable unsigned int m_counter = 0;
 
     QFileSystemWatcher m_fileSystemWatcher;
+
+    void stopWatchingFile();
+    void startWatchingFile();
 };
