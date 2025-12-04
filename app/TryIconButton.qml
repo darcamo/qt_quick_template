@@ -8,7 +8,7 @@ import Reloader
 BasePage {
     id: root
 
-    filePath: "/home/darlan/git_files/qt_quick_template/qml/Components/IconButton.qml"
+    filePath: COMPONENTS_FOLDER + "/IconButton.qml"
 
     property int numClicked: 0
 

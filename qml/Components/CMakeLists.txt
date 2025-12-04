@@ -27,6 +27,15 @@ qt_add_qml_module(
   IconButton.qml
 )
 
+# Adds this folder as a compiler definition in the `components`
+# target. We can use this later to create a context property with this
+# information, which allow us to specify the absolute paths of the
+# components that we need, without actually hard-coding those paths in
+# the source code.
+target_compile_definitions(components PUBLIC
+    COMPONENTS_FOLDER="${CMAKE_CURRENT_SOURCE_DIR}"
+)
+
 install(
   TARGETS
   components

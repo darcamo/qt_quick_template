@@ -5,6 +5,8 @@
 #include <QFontDatabase>
 #include <QFontInfo>
 #include <QFontMetrics>
+#include <QQmlContext>
+
 #include <iostream>
 
 void printResources(const QString &path = ":/", const QStringList &ignorePaths = QStringList()) {
@@ -69,6 +71,7 @@ int main(int argc, char *argv[]) {
     // engine.addImportPath(":/qt/qml/");
     // engine.loadFromModule("app", "Main");
     // engine.loadFromModule("app", "TryCustomButton");
+    engine.rootContext()->setContextProperty("COMPONENTS_FOLDER", COMPONENTS_FOLDER);
     engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
 
     QString testString = "日本語";
