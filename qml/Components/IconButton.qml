@@ -1,5 +1,4 @@
 import QtQuick.Controls
-import QtQuick.VectorImage
 import QtQuick
 
 AbstractButton {

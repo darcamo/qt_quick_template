@@ -2,9 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-import Components
-import Reloader
-
 ApplicationWindow {
     id: root
 
