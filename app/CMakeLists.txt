@@ -1,5 +1,10 @@
 qt_add_executable(appqt_quick_template main.cpp)
 target_link_libraries(appqt_quick_template PRIVATE components Reloader::Reloader assets Qt6::Quick)
+# Note that the plugin is needed during runtime. Because it is a
+# module library, which cannot link the executable target directly
+# with the plugin. We add this dependency here to make sure the
+# pluginis is built before we try to (build and) run the executable
+add_dependencies(appqt_quick_template Reloader::ReloaderPlugin)
 
 set_target_properties(appqt_quick_template PROPERTIES FOLDER "app")
 

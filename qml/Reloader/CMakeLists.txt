@@ -25,11 +25,13 @@ qt_add_qml_module(
 )
 
 add_library(Reloader::Reloader ALIAS reloader_lib)
+add_library(Reloader::ReloaderPlugin ALIAS reloader_libplugin)
 set_target_properties(reloader_lib PROPERTIES EXPORT_NAME Reloader)
 
 install(
   TARGETS
   reloader_lib
+  reloader_libplugin
   EXPORT reloader_install
   BUNDLE DESTINATION .
   LIBRARY
