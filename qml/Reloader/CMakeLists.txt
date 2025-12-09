@@ -1,6 +1,16 @@
 set(CMAKE_FOLDER "Reloader QML Module")
 
-# add_library(reloader_lib STATIC)
+add_library(reloader_lib SHARED)
+target_sources(reloader_lib
+  PRIVATE
+    c++/Reloader/Reloader.cpp
+  PUBLIC
+  FILE_SET HEADERS
+  FILES
+    c++/Reloader/Reloader.h
+  BASE_DIRS
+    c++
+)
 
 # set(QT_QML_NO_CACHEGEN TRUE)
 set(CMAKE_AUTOMOC ON)
@@ -42,6 +52,9 @@ install(
     COMPONENT reloader
   ARCHIVE
     DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    COMPONENT reloader
+  FILE_SET HEADERS
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     COMPONENT reloader
 )
 
