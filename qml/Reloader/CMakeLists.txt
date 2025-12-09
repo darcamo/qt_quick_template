@@ -1,14 +1,16 @@
-
 set(CMAKE_FOLDER "Reloader QML Module")
 
-add_library(reloader STATIC)
+# add_library(reloader_lib STATIC)
 
 # set(QT_QML_NO_CACHEGEN TRUE)
 set(CMAKE_AUTOMOC ON)
+include(CMakePackageConfigHelpers)
+
+set(RELOADER_INSTALL_CMAKEDIR "cmake")
 
 qt_add_qml_module(
-  reloader # Name of the target that will be created (a "<name>plugin" target
-           # will also be created)
+  reloader_lib # Name of the target that will be created (a
+               # "<name>plugin" target will also be created)
   URI
     Reloader # Must match the folder name containing this CMakeLists file
   VERSION
@@ -22,10 +24,59 @@ qt_add_qml_module(
     LivePreview.qml
 )
 
+add_library(Reloader::Reloader ALIAS reloader_lib)
+set_target_properties(reloader_lib PROPERTIES EXPORT_NAME Reloader)
+
 install(
   TARGETS
-  reloader
+  reloader_lib
+  EXPORT reloader_install
   BUNDLE DESTINATION .
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  LIBRARY
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    COMPONENT reloader
+  RUNTIME
+    DESTINATION ${CMAKE_INSTALL_BINDIR}
+    COMPONENT reloader
+  ARCHIVE
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    COMPONENT reloader
+)
+
+install(
+  EXPORT reloader_install
+  COMPONENT reloader
+  FILE ReloaderTargets.cmake
+  NAMESPACE Reloader::
+  DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
+)
+
+configure_package_config_file(
+  "${CMAKE_CURRENT_LIST_DIR}/ReloaderConfig.cmake.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfig.cmake"
+  INSTALL_DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
+)
+
+write_basic_package_version_file(
+  "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfigVersion.cmake"
+  VERSION 1.0
+  COMPATIBILITY SameMajorVersion
+)
+
+install(
+  FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfig.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfigVersion.cmake"
+  DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
+  COMPONENT reloader
+)
+
+# Export targets or packages for outside projects to use them directly
+# from the current project's build tree, without installation. This
+# will essentially copy the `ReloaderTargets.cmake` to the build
+# folder.
+export(
+  EXPORT reloader_install
+  FILE "${CMAKE_CURRENT_BINARY_DIR}/ReloaderTargets.cmake"
+  NAMESPACE Reloader::
 )

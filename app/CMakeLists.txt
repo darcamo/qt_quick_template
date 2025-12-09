@@ -1,5 +1,5 @@
 qt_add_executable(appqt_quick_template main.cpp)
-target_link_libraries(appqt_quick_template PRIVATE components reloader assets Qt6::Quick)
+target_link_libraries(appqt_quick_template PRIVATE components Reloader::Reloader assets Qt6::Quick)
 
 set_target_properties(appqt_quick_template PROPERTIES FOLDER "app")
 
@@ -16,7 +16,7 @@ qt_add_qml_module(
   # QtQuick.Layouts
   DEPENDENCIES  # Add modules you import to help with linting
   TARGET components
-  TARGET reloader
+  TARGET Reloader::Reloader
   QML_FILES
   Main.qml
   BasePage.qml
@@ -51,5 +51,10 @@ set_target_properties(
 install(
   TARGETS appqt_quick_template
   BUNDLE DESTINATION .
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  LIBRARY
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    COMPONENT apppackage
+  RUNTIME
+    DESTINATION ${CMAKE_INSTALL_BINDIR}
+    COMPONENT apppackage
+)
