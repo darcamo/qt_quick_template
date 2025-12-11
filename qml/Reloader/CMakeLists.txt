@@ -58,12 +58,17 @@ install(
     COMPONENT reloader
 )
 
+# Export targets or packages for outside projects to use them directly
+# from the current project's build tree, without installation.
+# However, this file is usually not included directly in consuming
+# projects. This file is included in ReloaderConfig.cmake.in, which is
+# used in a consuming project with `find_package` call.
 install(
   EXPORT reloader_install
-  COMPONENT reloader
   FILE ReloaderTargets.cmake
   NAMESPACE Reloader::
   DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
+  COMPONENT reloader
 )
 
 configure_package_config_file(
@@ -86,12 +91,3 @@ install(
   COMPONENT reloader
 )
 
-# Export targets or packages for outside projects to use them directly
-# from the current project's build tree, without installation. This
-# will essentially copy the `ReloaderTargets.cmake` to the build
-# folder.
-export(
-  EXPORT reloader_install
-  FILE "${CMAKE_CURRENT_BINARY_DIR}/ReloaderTargets.cmake"
-  NAMESPACE Reloader::
-)
