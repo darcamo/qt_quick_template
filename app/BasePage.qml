@@ -49,7 +49,10 @@ Item {
                     }
                 }
                 Label {
+                    // qmllint disable missing-property
                     text: livePreview.item ? "Dimensions: %1x %2".arg(livePreview.item.width).arg(livePreview.item.height) : "Invalid Component"
+                    // qmllint enable missing-property
+
                 }
             }
 
