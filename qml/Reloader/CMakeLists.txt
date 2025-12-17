@@ -62,6 +62,25 @@ install(
     COMPONENT reloader
 )
 
+install(
+  TARGETS
+  reloader_lib
+  reloader_libplugin
+  BUNDLE DESTINATION .
+  LIBRARY
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    COMPONENT cli
+  RUNTIME
+    DESTINATION ${CMAKE_INSTALL_BINDIR}
+    COMPONENT cli
+  ARCHIVE
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    COMPONENT cli
+  FILE_SET HEADERS
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+    COMPONENT cli
+)
+
 # Export targets or packages for outside projects to use them directly
 # from the current project's build tree, without installation.
 # However, this file is usually not included directly in consuming
@@ -98,16 +117,20 @@ install(
   COMPONENT reloader
 )
 
-# The use of "POST_*" ensures that the regular expression processes
-# resolved libraries, which include their complete file paths. This
-# allows us to install all Qt-related libraries, including those that
-# don't have "Qt" in their name, by matching the "Qt/" directory
-# present in the paths.
-install(RUNTIME_DEPENDENCY_SET ReloaderDependencies
-  COMPONENT reloader
-  POST_EXCLUDE_REGEXES ".*" # First, exclude everything
-  POST_INCLUDE_REGEXES "Qt/.*" # Then, include only Qt libraries
-)
+# if(INSTALL_QT)
+#   # The use of "POST_*" ensures that the regular expression processes
+#   # resolved libraries, which include their complete file paths. This
+#   # allows us to install all Qt-related libraries, including those that
+#   # don't have "Qt" in their name, by matching the "Qt/" directory
+#   # present in the paths.
+#   install(RUNTIME_DEPENDENCY_SET ReloaderDependencies
+#     COMPONENT reloader
+#     POST_EXCLUDE_REGEXES ".*" # First, exclude everything
+#     POST_INCLUDE_REGEXES "Qt/.*" # Then, include only Qt libraries
+#   )
+# endif()
+
+
 
 # We could use the following command to install the Qt libraries we
 # are linking with:

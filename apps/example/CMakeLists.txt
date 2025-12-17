@@ -25,7 +25,7 @@ qt_add_qml_module(
   # QtQuick
   # QtQuick.Controls
   # QtQuick.Layouts
-  DEPENDENCIES  # Add modules you import to help with linting
+  DEPENDENCIES  # Add modules you import to help with linting and qmlls
   TARGET components
   TARGET Reloader::Reloader
   QML_FILES
