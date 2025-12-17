@@ -5,14 +5,18 @@ import QtQuick.Controls
 Item {
     id: root
 
-    readonly property bool isValid: liveFileProvider.isValid
-    readonly property alias errorText: liveFileProvider.errorText
+    readonly property bool isFilePathValid: liveFileProvider.isValid
+    readonly property alias fileProviderErrorText: liveFileProvider.errorText
 
     required property string filePath
     property alias item: _loader.item
 
-    implicitWidth: isValid ? _loader.implicitWidth : invalidIndicator.width
-    implicitHeight: isValid ? _loader.implicitHeight : invalidIndicator.height
+    readonly property string loaderStatus: getLoaderStatus()
+
+    readonly property bool isReady: _loader.status === Loader.Ready
+
+    implicitWidth: isFilePathValid ? _loader.implicitWidth : invalidIndicator.width
+    implicitHeight: isFilePathValid ? _loader.implicitHeight : invalidIndicator.height
 
     signal loaded
 
@@ -27,11 +31,12 @@ Item {
 
     Rectangle {
         id: invalidIndicator
+        anchors.centerIn: parent
         width: 40
         height: 40
         radius: width / 4
         color: "DarkRed"
-        visible: root.errorText.length > 0
+        visible: !root.isReady
 
         Text {
             anchors.centerIn: parent
@@ -48,7 +53,7 @@ Item {
 
         ToolTip {
             visible: mouseArea.containsMouse
-            text: liveFileProvider.errorText
+            text: root.getErrorTooltip()
         }
     }
 
@@ -58,5 +63,37 @@ Item {
         source: liveFileProvider.fileUri
 
         onLoaded: root.loaded()
+    }
+
+    function getLoaderStatus() {
+        switch (_loader.status) {
+        case Loader.Ready:
+            return "Ready";
+        case Loader.Loading:
+            return "Loading";
+        case Loader.Null:
+            return "Null";
+        case Loader.Error:
+            return "Error";
+        default:
+            return "Unknown status: %1".arg(_loader.status);
+        }
+    }
+
+    function getErrorTooltip() {
+        if (!root.isFilePathValid) {
+            if (root.filePath === "") {
+                return "No file provided";
+            }
+
+            // A file name was provided, but not a valid file (wrong path)
+            return root.fileProviderErrorText;
+        }
+
+        if (!root.isReady) {
+            return "Cannot parse file %1".arg(root.filePath);
+        }
+
+        return "";
     }
 }

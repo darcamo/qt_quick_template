@@ -19,8 +19,9 @@ include(CMakePackageConfigHelpers)
 set(RELOADER_INSTALL_CMAKEDIR "cmake")
 
 qt_add_qml_module(
-  reloader_lib # Name of the target that will be created (a
-               # "<name>plugin" target will also be created)
+  # Name of the target that will be created
+  # A "<name>plugin" target will also be created
+  reloader_lib
   URI
     Reloader # Must match the folder name containing this CMakeLists file
   VERSION
@@ -43,6 +44,9 @@ install(
   reloader_lib
   reloader_libplugin
   EXPORT reloader_install
+  RUNTIME_DEPENDENCY_SET
+    # Create a dependency set we can use later to install dependencies
+    ReloaderDependencies
   BUNDLE DESTINATION .
   LIBRARY
     DESTINATION ${CMAKE_INSTALL_LIBDIR}
@@ -75,11 +79,14 @@ configure_package_config_file(
   "${CMAKE_CURRENT_LIST_DIR}/ReloaderConfig.cmake.in"
   "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfig.cmake"
   INSTALL_DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
+  NO_SET_AND_CHECK_MACRO
+  NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
 
 write_basic_package_version_file(
   "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfigVersion.cmake"
-  VERSION 1.0
+  # # If not included, CMAKE_PROJECT_VERSION is used by default
+  # VERSION ${CMAKE_PROJECT_VERSION}
   COMPATIBILITY SameMajorVersion
 )
 
@@ -91,3 +98,23 @@ install(
   COMPONENT reloader
 )
 
+# The use of "POST_*" ensures that the regular expression processes
+# resolved libraries, which include their complete file paths. This
+# allows us to install all Qt-related libraries, including those that
+# don't have "Qt" in their name, by matching the "Qt/" directory
+# present in the paths.
+install(RUNTIME_DEPENDENCY_SET ReloaderDependencies
+  COMPONENT reloader
+  POST_EXCLUDE_REGEXES ".*" # First, exclude everything
+  POST_INCLUDE_REGEXES "Qt/.*" # Then, include only Qt libraries
+)
+
+# We could use the following command to install the Qt libraries we
+# are linking with:
+#     install(IMPORTED_RUNTIME_ARTIFACTS Qt6::Core ...
+#       COMPONENT reloader
+#     )
+# However, this requires manually specifying the libraries to install.
+# The benefit of this method is that it does not require computing
+# runtime dependencies, unlike the "install(RUNTIME_DEPENDENCY_SET ...
+# )" command.

@@ -37,6 +37,8 @@ void LiveFileProvider::setFilePath(QString filePath) {
         return;
     }
 
+    filePath.replace("file://", "");
+
     stopWatchingFile();
     m_filePath = filePath;
     startWatchingFile();

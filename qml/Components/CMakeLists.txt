@@ -6,18 +6,22 @@
 # loaded during runtime with dlopen. That is, the executable target
 # MUST LINK only with the "components" shared library.
 #
-# On the other hand, if "components" is a static library, then the executable target must link with both the "components" and 
+# On the other hand, if "components" is a static library, then the executable
+# target must link with both the "components" and
 add_library(components STATIC)
 
 set(CMAKE_FOLDER "Components QML Module")
 
 qt_add_qml_module(
-  components  # Name of the target that will be created (a "<name>plugin" target will also be created)
+  # Name of the target that will be created (a "<name>plugin" target will also
+  # be created)
+  components
   URI
   Components  # Must match the folder name containing this CMakeLists file
   VERSION
   1.0
-  # RESOURCE_PREFIX  # If you specify a prefix, you will need to add it to QML import path
+  # # If you specify a prefix, you will need to add it to QML import path
+  # RESOURCE_PREFIX
   # my-modules-prefix
   # IMPORTS
   # OPTIONAL_IMPORTS  # Add here other modules you import helps with linting

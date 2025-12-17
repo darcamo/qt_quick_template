@@ -1,5 +1,11 @@
 qt_add_executable(appqt_quick_template main.cpp)
-target_link_libraries(appqt_quick_template PRIVATE components Reloader::Reloader assets Qt6::Quick)
+target_link_libraries(appqt_quick_template
+  PRIVATE
+  components
+  Reloader::Reloader
+  assets
+  Qt6::Quick
+)
 # Note that the plugin is needed during runtime. Because it is a
 # module library, which cannot link the executable target directly
 # with the plugin. We add this dependency here to make sure the
@@ -34,12 +40,14 @@ qt_add_qml_module(
 # fixed bundle identifier manually though.
 set_target_properties(
   appqt_quick_template
-  PROPERTIES # MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appqt_quick_template
-             MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
-             MACOSX_BUNDLE_SHORT_VERSION_STRING
-             ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
-             MACOSX_BUNDLE TRUE
-             WIN32_EXECUTABLE TRUE)
+  PROPERTIES
+    # MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appqt_quick_template
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING
+    ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
 
 
 # # https://doc.qt.io/qt-6/qtqml-tooling-qmlpreview.html
