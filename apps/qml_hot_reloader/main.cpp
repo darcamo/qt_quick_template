@@ -11,6 +11,8 @@
 
 #include <QLibraryInfo>
 
+#include "AppPaths.h"
+
 #include <iostream>
 
 void printResources(const QString &path = ":/", const QStringList &ignorePaths = QStringList()) {
@@ -32,18 +34,6 @@ void printResources(const QString &path = ":/", const QStringList &ignorePaths =
         printResources(path + subDir + "/", ignorePaths);
     }
 }
-
-// void printFontsInDatabase() {
-//     // List all fonts in the font database
-//     QStringList fontFamilies = QFontDatabase::families();
-//     for(const QString &family : fontFamilies) {
-//         qDebug() << "Font Family:" << family;
-//         QStringList styles = QFontDatabase::styles(family);
-//         for(const QString &style : styles) {
-//             qDebug() << "  Style:" << style;
-//         }
-//     }
-// }
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
@@ -71,16 +61,19 @@ int main(int argc, char *argv[]) {
 
     const QStringList args = parser.positionalArguments();
     for(const QString &importPath : parser.values(importPathOption)) {
-        // qDebug() << "Adding import path:" << importPath;
+        qDebug() << "Adding import path:" << importPath;
         engine.addImportPath(importPath);
     }
 
     QString filePath = args.isEmpty() ? "" : args[0];
-    // TODO Validate the filePath (if it is provided) to ensure it exists and is accessible
-    engine.rootContext()->setContextProperty("FILE_PATH", filePath);
+    auto appPaths = AppPaths::create(&engine, nullptr);
+    appPaths->setFilePath(filePath);
 
-    // engine.loadFromModule("app", "TryCustomButton");
     engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
+
+    qDebug() << "Import path list:" << engine.importPathList();
+
+    AppPaths::destroyInstance();
 
     return app.exec();
 }

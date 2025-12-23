@@ -7,13 +7,16 @@ Item {
 
     readonly property bool isFilePathValid: liveFileProvider.isValid
     readonly property alias fileProviderErrorText: liveFileProvider.errorText
+    readonly property string loaderStatus: getLoaderStatus()
+    readonly property bool isReady: _loader.status === Loader.Ready
 
     required property string filePath
+
     property alias item: _loader.item
+    property bool enableItem: true
 
-    readonly property string loaderStatus: getLoaderStatus()
-
-    readonly property bool isReady: _loader.status === Loader.Ready
+    property bool showBoundingBox: false
+    property color boundingBoxColor: "red"
 
     implicitWidth: isFilePathValid ? _loader.implicitWidth : invalidIndicator.width
     implicitHeight: isFilePathValid ? _loader.implicitHeight : invalidIndicator.height
@@ -63,6 +66,16 @@ Item {
         source: liveFileProvider.fileUri
 
         onLoaded: root.loaded()
+        enabled: root.enableItem
+    }
+
+    Rectangle {
+        id: box
+        anchors.fill: parent
+        color: "transparent"
+        border.color: root.boundingBoxColor
+        border.width: 2
+        visible: root.showBoundingBox
     }
 
     function getLoaderStatus() {
@@ -95,5 +108,9 @@ Item {
         }
 
         return "";
+    }
+
+    function refresh() {
+        liveFileProvider.refresh();
     }
 }

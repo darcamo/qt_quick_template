@@ -1,5 +1,5 @@
-qt_add_executable(appqt_quick_template main.cpp)
-target_link_libraries(appqt_quick_template
+qt_add_executable(example main.cpp)
+target_link_libraries(example
   PRIVATE
   components
   Reloader::Reloader
@@ -10,12 +10,12 @@ target_link_libraries(appqt_quick_template
 # module library, which cannot link the executable target directly
 # with the plugin. We add this dependency here to make sure the
 # pluginis is built before we try to (build and) run the executable
-add_dependencies(appqt_quick_template Reloader::ReloaderPlugin)
+add_dependencies(example Reloader::ReloaderPlugin)
 
-set_target_properties(appqt_quick_template PROPERTIES FOLDER "app")
+set_target_properties(example PROPERTIES FOLDER "app")
 
 qt_add_qml_module(
-  appqt_quick_template
+  example
   URI
   app
   VERSION
@@ -39,9 +39,9 @@ qt_add_qml_module(
 # you are developing for iOS or macOS you should consider setting an explicit,
 # fixed bundle identifier manually though.
 set_target_properties(
-  appqt_quick_template
+  example
   PROPERTIES
-    # MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appqt_quick_template
+    # MACOSX_BUNDLE_GUI_IDENTIFIER com.example.example
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING
     ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
@@ -56,13 +56,13 @@ set_target_properties(
 # #
 # # You also need to pass the command line option
 # # "--qmljsdebugger=port:<some-port-number>"
-# target_compile_definitions(appqt_quick_template PUBLIC
+# target_compile_definitions(example PUBLIC
 #     $<$<CONFIG:Debug>:QT_QML_DEBUG>
 # )
 
 
 install(
-  TARGETS appqt_quick_template
+  TARGETS example
   BUNDLE DESTINATION .
   LIBRARY
     DESTINATION ${CMAKE_INSTALL_LIBDIR}

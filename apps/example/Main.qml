@@ -5,17 +5,16 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: root
 
-    // width: theItem.implicitWidth + leftPadding + rightPadding
-    // height: theItem.implicitHeight + topPadding + bottomPadding
-    // height: theItem.implicitHeight + topPadding + bottomPadding + menuBar.height
-    width: 640
-    height: 480
+    width: 600
+    height: 350
 
     visible: true
     title: qsTr("Hello World")
 
     property bool showBackground: false
     property bool showBox: false
+    property bool expandItem: false
+    property bool enableItem: true
 
     leftPadding: 10
     rightPadding: 10
@@ -62,6 +61,8 @@ ApplicationWindow {
             TryCustomButton {
                 id: tryCustomButton
                 showBox: root.showBox
+                expandItem: root.expandItem
+                enableItem: root.enableItem
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.alignment: Qt.AlignVCenter
@@ -71,57 +72,67 @@ ApplicationWindow {
             TryIconButton {
                 id: tryIconButtonComponent
                 showBox: root.showBox
+                expandItem: root.expandItem
+                enableItem: root.enableItem
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.alignment: Qt.AlignVCenter
                 visible: componentCb.currentText === "TryIconButton"
             }
 
-            RowLayout {
+            ColumnLayout {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignBottom
 
-                // Label {
-                //     text: "Main: %1 x %2\n".arg(root.width).arg(root.height) //
-                //     + "Content Item: %1 x %2".arg(root.contentItem.width).arg(root.contentItem.height) //
-                //     + "\ntryComponent: %1 x %2".arg(tryComponent.width).arg(tryComponent.height) //
-                //     // + "\ntryComponent Item: %1 x %2".arg(tryComponent.item.width).arg(tryComponent.item.height) //
-                //     // + "\ntryComponent Controls: %1 x %2".arg(tryComponent.controls.width).arg(tryComponent.controls.height)
-                //     font.pointSize: 6
-                // }
+                RowLayout {
+                    Layout.fillWidth: true
+                    ComboBox {
+                        id: componentCb
+                        Layout.preferredWidth: 200
+                        Layout.preferredHeight: previousButton.height
+                        model: ["TryCustomButton", "TryIconButton"]
+                    }
 
-                ComboBox {
-                    id: componentCb
-                    Layout.preferredWidth: 200
-                    Layout.preferredHeight: backgroundButton.height
-                    model: ["TryCustomButton", "TryIconButton"]
-                }
+                    Button {
+                        id: previousButton
+                        text: "Previous"
+                        onClicked: root.previousComponent()
+                    }
 
-                Button {
-                    id: previousButton
-                    text: "Previous"
-                    onClicked: root.previousComponent()
-                }
-
-                Button {
-                    id: nextButton
-                    text: "Next"
-                    onClicked: root.nextComponent()
-                }
-
-                Button {
-                    id: backgroundButton
-                    text: "Background"
-                    onClicked: {
-                        root.showBackground = !root.showBackground;
+                    Button {
+                        id: nextButton
+                        text: "Next"
+                        onClicked: root.nextComponent()
                     }
                 }
+                RowLayout {
+                    Layout.fillWidth: true
+                    CheckBox {
+                        text: "Enabled"
+                        checked: root.enableItem
+                        onCheckedChanged: root.enableItem = checked
+                    }
+                    CheckBox {
+                        text: "Background"
+                        checked: root.showBackground
+                        onCheckedChanged: root.showBackground = checked
+                    }
 
-                Button {
-                    id: showBoxBt
-                    text: "Toggle box"
-                    onClicked: {
-                        root.showBox = !root.showBox;
+                    CheckBox {
+                        id: showBoxBt
+                        text: "Bounding Box"
+                        checked: root.showBox
+                        onCheckedChanged: {
+                            root.showBox = checked;
+                        }
+                    }
+                    CheckBox {
+                        id: expandItemBt
+                        text: "Fill"
+                        checked: root.expandItem
+                        onCheckedChanged: {
+                            root.expandItem = checked;
+                        }
                     }
                 }
             }
@@ -133,12 +144,18 @@ ApplicationWindow {
             if (event.key === Qt.Key_Q) {
                 Qt.quit();
                 //event.accepted = true;
-            }
-            if (event.key === Qt.Key_Right || event.key === Qt.Key_Up) {
+            } else if (event.key === Qt.Key_Right || event.key === Qt.Key_Up) {
                 root.nextComponent();
-            }
-            if (event.key === Qt.Key_Left || event.key === Qt.Key_Down) {
+            } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Down) {
                 root.previousComponent();
+            } else if (event.key === Qt.Key_B) {
+                root.showBox = !root.showBox;
+            } else if (event.key === Qt.Key_F) {
+                root.expandItem = !root.expandItem;
+            } else if (event.key === Qt.Key_G) {
+                root.showBackground = !root.showBackground;
+            } else if (event.key === Qt.Key_E) {
+                root.enableItem = !root.enableItem;
             }
         }
     }
@@ -150,9 +167,38 @@ ApplicationWindow {
 
     function nextComponent() {
         componentCb.currentIndex = (componentCb.currentIndex + 1) % componentCb.model.length;
+        timer.restart();
     }
 
     function previousComponent() {
         componentCb.currentIndex = componentCb.currentIndex === 0 ? componentCb.model.length - 1 : componentCb.currentIndex - 1;
+        timer.restart();
+    }
+
+    function adjustSize() {
+        const optimumWidth = theItem.implicitWidth + root.leftPadding + root.rightPadding;
+        if (root.width < optimumWidth) {
+            root.width = optimumWidth;
+        }
+        const optimumHeight = theItem.implicitHeight + root.topPadding + root.bottomPadding;
+        if (root.height < optimumHeight) {
+            root.height = optimumHeight;
+        }
+    }
+
+    Timer {
+        id: timer
+        interval: 10
+        running: true
+        repeat: false
+        onTriggered: root.adjustSize()
+    }
+
+    onWidthChanged: {
+        adjustSize();
+    }
+
+    onHeightChanged: {
+        adjustSize();
     }
 }

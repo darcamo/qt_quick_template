@@ -3,23 +3,31 @@ import QtQuick
 
 AbstractButton {
     id: root
-    padding: 25
+    padding: 8
 
     implicitWidth: vi.implicitWidth
     implicitHeight: vi.implicitHeight
 
-    property int size: 0
+    property int size: 56
     property alias source: vi.source
+
+    property color hoverColor: "lightblue"
+    property color activetedColor: "skyblue"
+    property color disabledColor: "gray"
+
+    width: size
+    height: size
 
     contentItem: Image {
         id: vi
-        sourceSize.width: 150
-        sourceSize.height: 150
+        sourceSize.width: root.size
+        sourceSize.height: root.size
+        opacity: root.enabled ? 1.0 : 0.5
     }
 
     background: Rectangle {
         anchors.fill: parent
-        color: root.down ? "skyblue" : root.hovered ? "lightblue" : "transparent"
+        color: root.enabled ? (root.down ? root.activetedColor : root.hovered ? root.hoverColor : "transparent" ) : "transparent"
         radius: width / 2
     }
 }

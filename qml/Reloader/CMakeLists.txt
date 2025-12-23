@@ -26,6 +26,8 @@ qt_add_qml_module(
     Reloader # Must match the folder name containing this CMakeLists file
   VERSION
     1.0
+  DEPENDENCIES  # Add modules you import to help with linting and qmlls
+    TARGET components
   SOURCES
     EngineUtils.h
     EngineUtils.cpp
@@ -33,7 +35,10 @@ qt_add_qml_module(
     LiveFileProvider.cpp
   QML_FILES
     LivePreview.qml
+    LivePreviewWithControls.qml
 )
+target_link_libraries(reloader_lib PRIVATE assets)
+
 
 add_library(Reloader::Reloader ALIAS reloader_lib)
 add_library(Reloader::ReloaderPlugin ALIAS reloader_libplugin)

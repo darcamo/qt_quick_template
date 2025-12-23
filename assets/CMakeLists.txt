@@ -13,4 +13,5 @@ qt_add_resources(
   # PREFIX "/icons"
   FILES
   icons/user.svg
+  icons/settings.svg
 )

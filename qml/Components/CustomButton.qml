@@ -10,14 +10,14 @@ AbstractButton {
     readonly property color lightGray: "#a9a9a9"
 
     background: Rectangle {
-        color: root.down ? root.lightGray : root.hovered ? root.dimGray : root.gray
+        color: (root.down || !root.enabled) ? root.lightGray : root.hovered ? root.dimGray : root.gray
         radius: 5
     }
 
     contentItem: Text {
         id: text
         text: root.text
-        color: "white"
+        color: root.enabled ? "white" : "#eeeeee"
 
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter

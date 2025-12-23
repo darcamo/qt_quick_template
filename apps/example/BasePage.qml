@@ -10,12 +10,16 @@ Item {
     implicitWidth: topLayout.implicitWidth
     implicitHeight: topLayout.implicitHeight
 
+    // Make the item size expand with the available space
+    property bool expandItem: false
+
     visible: true
 
     // Note: The value set in `filePath` needs to be an absolute path
     required property string filePath
 
-    property bool showBox: false
+    property alias enableItem: livePreview.enableItem
+    property alias showBox: livePreview.showBoundingBox
     property alias messagesTf: messagesTf
 
     readonly property alias item: livePreview.item
@@ -30,36 +34,31 @@ Item {
         RowLayout {
             id: rowLayout
             Layout.fillWidth: true
-
+            
             ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 LivePreview {
                     id: livePreview
                     Layout.alignment: Qt.AlignHCenter
+                    Layout.fillWidth: root.expandItem
+                    Layout.fillHeight: root.expandItem
+                    enabled: root.enableItem
 
                     filePath: root.filePath
                     onLoaded: root.loaded()
-
-                    Rectangle {
-                        id: box
-                        anchors.fill: parent
-                        color: "transparent"
-                        border.color: "red"
-                        visible: root.showBox
-                    }
                 }
                 Label {
                     // qmllint disable missing-property
                     text: livePreview.item ? "Dimensions: %1x %2".arg(livePreview.item.width).arg(livePreview.item.height) : "Invalid Component"
                     // qmllint enable missing-property
-
                 }
             }
 
             Item {
                 id: controlsParent
-                Layout.fillWidth: true
+                Layout.fillWidth: !root.expandItem
                 Layout.fillHeight: true
+                Layout.alignment: Qt.AlignRight
 
                 implicitHeight: childrenRect.height
                 implicitWidth: childrenRect.width

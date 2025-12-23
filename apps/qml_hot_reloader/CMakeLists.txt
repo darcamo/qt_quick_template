@@ -1,7 +1,6 @@
 
 qt_add_executable(qml_hot_reloader
   main.cpp
-  Main.qml
 )
 
 target_link_libraries(qml_hot_reloader PRIVATE
@@ -22,6 +21,9 @@ qt_add_qml_module(
   TARGET components
   QML_FILES
   Main.qml
+  SOURCES
+  AppPaths.h
+  AppPaths.cpp
 )
 
 

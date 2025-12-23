@@ -29,18 +29,6 @@ void printResources(const QString &path = ":/", const QStringList &ignorePaths =
     }
 }
 
-void printFontsInDatabase() {
-    // List all fonts in the font database
-    QStringList fontFamilies = QFontDatabase::families();
-    for(const QString &family : fontFamilies) {
-        qDebug() << "Font Family:" << family;
-        QStringList styles = QFontDatabase::styles(family);
-        for(const QString &style : styles) {
-            qDebug() << "  Style:" << style;
-        }
-    }
-}
-
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
 
@@ -49,8 +37,6 @@ int main(int argc, char *argv[]) {
     } else {
         std::cout << "Font loaded successfully with ID: " << res << std::endl;
     }
-
-    // printFontsInDatabase();
 
     // QFont defaultFont = QFont("Z003", 16);
     QFont defaultFont = QFont("Roboto", 12);
@@ -73,8 +59,6 @@ int main(int argc, char *argv[]) {
     // engine.loadFromModule("app", "TryCustomButton");
     engine.rootContext()->setContextProperty("COMPONENTS_FOLDER", COMPONENTS_FOLDER);
     engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
-
-    QString testString = "日本語";
 
     return app.exec();
 }
