@@ -18,7 +18,7 @@ BasePage {
             return root.getIconPath(iconLabel);
         });
 
-        // We need to use the `connect` method of a signal
+        // We need to use the `connect` method of a signal to connect it with a handler
         item.clicked.connect(() => {  // qmllint disable missing-property
             root.messagesTf.text = "The icon button was clicked %1 times (%2)".arg(++root.numClicked).arg(new Date().toTimeString());
         });

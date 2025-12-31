@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.0)
 
 project(
-  QtQuickTemplate
+  QmlHotReloader
   VERSION 0.1
   LANGUAGES CXX)
 
@@ -17,15 +17,27 @@ include(GNUInstallDirs)
 
 option(INSTALL_QT "Install Qt alongside QML reloader" OFF)
 
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(_IS_TOP_LEVEL TRUE)
+else()
+  # This is the case if this project is include inside another project using
+  # add_subdirectory of fetch content
+  set(_IS_TOP_LEVEL FALSE)
+endif()
+
 # Add the assets resources
 add_subdirectory(assets)
 
 # Custom QML Modules
 add_subdirectory(qml)
 
-# An app with module and using the custom qml modules
-add_subdirectory(apps)
+if(_IS_TOP_LEVEL)
+  # An app with module and using the custom qml modules
+  add_subdirectory(apps)
 
-if(INSTALL_QT)
-  include(install_qt.cmake)
+  if(INSTALL_QT)
+    include(install_qt.cmake)
+  endif()
+
+  include(CPack)
 endif()

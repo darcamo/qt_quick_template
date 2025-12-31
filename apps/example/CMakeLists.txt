@@ -1,16 +1,19 @@
 qt_add_executable(example main.cpp)
 target_link_libraries(example
   PRIVATE
-  components
-  Reloader::Reloader
-  assets
+  QmlHotReloader::Components
+  QmlHotReloader::QmlHotReloader
+  QmlHotReloader::Assets
   Qt6::Quick
 )
-# Note that the plugin is needed during runtime. Because it is a
-# module library, which cannot link the executable target directly
-# with the plugin. We add this dependency here to make sure the
-# pluginis is built before we try to (build and) run the executable
-add_dependencies(example Reloader::ReloaderPlugin)
+
+# The plugin created with qt_add_qml_module is a module library that is required
+# during the runtime of the application. Since module libraries cannot be
+# directly linked to an executable target in CMake, we explicitly declare a
+# dependency between the executable target and the plugin. This guarantees that
+# the plugin is built before the executable, ensuring it is available when the
+# executable is run.
+add_dependencies(example QmlHotReloader::QmlHotReloaderPlugin)
 
 set_target_properties(example PROPERTIES FOLDER "app")
 
@@ -26,13 +29,23 @@ qt_add_qml_module(
   # QtQuick.Controls
   # QtQuick.Layouts
   DEPENDENCIES  # Add modules you import to help with linting and qmlls
-  TARGET components
-  TARGET Reloader::Reloader
+  TARGET QmlHotReloader::Components
+  TARGET QmlHotReloader::QmlHotReloader
   QML_FILES
   Main.qml
   BasePage.qml
   TryCustomButton.qml
   TryIconButton.qml
+)
+
+# Add a compiler definition with the folder that has the `components` target. We
+# can use this later to create a context property with this information, which
+# allow us to specify the absolute paths of the components that we need, without
+# actually hard-coding those paths in the source code.
+#
+# NOTE: This is getting the folder during build time.
+target_compile_definitions(example PUBLIC
+    COMPONENTS_FOLDER="$<TARGET_FILE_DIR:QmlHotReloader::Components>"
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1. If
@@ -66,8 +79,10 @@ install(
   BUNDLE DESTINATION .
   LIBRARY
     DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    COMPONENT apppackage
+    COMPONENT example
+    EXCLUDE_FROM_ALL
   RUNTIME
     DESTINATION ${CMAKE_INSTALL_BINDIR}
-    COMPONENT apppackage
+    COMPONENT example
+    EXCLUDE_FROM_ALL
 )

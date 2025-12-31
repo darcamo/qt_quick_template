@@ -1,4 +1,4 @@
 
 
-add_subdirectory(Components)
-add_subdirectory(Reloader)
+add_subdirectory(QmlHotReloaderComponents)
+add_subdirectory(QmlHotReloader)

@@ -1,13 +1,13 @@
 set(CMAKE_FOLDER "Reloader QML Module")
 
-add_library(reloader_lib SHARED)
-target_sources(reloader_lib
+add_library(qml_hot_reloader_reloader_lib SHARED)
+target_sources(qml_hot_reloader_reloader_lib
   PRIVATE
-    c++/Reloader/Reloader.cpp
+    c++/QmlHotReloader/Reloader.cpp
   PUBLIC
   FILE_SET HEADERS
   FILES
-    c++/Reloader/Reloader.h
+    c++/QmlHotReloader/Reloader.h
   BASE_DIRS
     c++
 )
@@ -21,13 +21,13 @@ set(RELOADER_INSTALL_CMAKEDIR "cmake")
 qt_add_qml_module(
   # Name of the target that will be created
   # A "<name>plugin" target will also be created
-  reloader_lib
+  qml_hot_reloader_reloader_lib
   URI
-    Reloader # Must match the folder name containing this CMakeLists file
+    QmlHotReloader # Must match the folder name containing this CMakeLists file
   VERSION
     1.0
   DEPENDENCIES  # Add modules you import to help with linting and qmlls
-    TARGET components
+    TARGET QmlHotReloader::Components
   SOURCES
     EngineUtils.h
     EngineUtils.cpp
@@ -37,17 +37,25 @@ qt_add_qml_module(
     LivePreview.qml
     LivePreviewWithControls.qml
 )
-target_link_libraries(reloader_lib PRIVATE assets)
+target_link_libraries(qml_hot_reloader_reloader_lib
+  PRIVATE
+  QmlHotReloader::Assets
+)
 
 
-add_library(Reloader::Reloader ALIAS reloader_lib)
-add_library(Reloader::ReloaderPlugin ALIAS reloader_libplugin)
-set_target_properties(reloader_lib PROPERTIES EXPORT_NAME Reloader)
+add_library(QmlHotReloader::QmlHotReloader ALIAS qml_hot_reloader_reloader_lib)
+add_library(QmlHotReloader::QmlHotReloaderPlugin
+  ALIAS qml_hot_reloader_reloader_libplugin
+)
+set_target_properties(qml_hot_reloader_reloader_lib
+  PROPERTIES
+  EXPORT_NAME QmlHotReloader
+)
 
 install(
   TARGETS
-  reloader_lib
-  reloader_libplugin
+  qml_hot_reloader_reloader_lib
+  qml_hot_reloader_reloader_libplugin
   EXPORT reloader_install
   RUNTIME_DEPENDENCY_SET
     # Create a dependency set we can use later to install dependencies
@@ -69,8 +77,8 @@ install(
 
 install(
   TARGETS
-  reloader_lib
-  reloader_libplugin
+  qml_hot_reloader_reloader_lib
+  qml_hot_reloader_reloader_libplugin
   BUNDLE DESTINATION .
   LIBRARY
     DESTINATION ${CMAKE_INSTALL_LIBDIR}
@@ -93,22 +101,22 @@ install(
 # used in a consuming project with `find_package` call.
 install(
   EXPORT reloader_install
-  FILE ReloaderTargets.cmake
-  NAMESPACE Reloader::
+  FILE ${PROJECT_NAME}Targets.cmake
+  NAMESPACE QmlHotReloader::
   DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
   COMPONENT reloader
 )
 
 configure_package_config_file(
   "${CMAKE_CURRENT_LIST_DIR}/ReloaderConfig.cmake.in"
-  "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfig.cmake"
+  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
   INSTALL_DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
   NO_SET_AND_CHECK_MACRO
   NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
 
 write_basic_package_version_file(
-  "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfigVersion.cmake"
+  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
   # # If not included, CMAKE_PROJECT_VERSION is used by default
   # VERSION ${CMAKE_PROJECT_VERSION}
   COMPATIBILITY SameMajorVersion
@@ -116,8 +124,8 @@ write_basic_package_version_file(
 
 install(
   FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfig.cmake"
-    "${CMAKE_CURRENT_BINARY_DIR}/ReloaderConfigVersion.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
   DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
   COMPONENT reloader
 )

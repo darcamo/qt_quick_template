@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import Reloader
+import QmlHotReloader
 
 ApplicationWindow {
     id: root

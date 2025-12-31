@@ -57,6 +57,7 @@ int main(int argc, char *argv[]) {
     // engine.addImportPath(":/qt/qml/");
     // engine.loadFromModule("app", "Main");
     // engine.loadFromModule("app", "TryCustomButton");
+    qDebug() << QStringLiteral("Adding '%1' to import path").arg(COMPONENTS_FOLDER);
     engine.rootContext()->setContextProperty("COMPONENTS_FOLDER", COMPONENTS_FOLDER);
     engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
 

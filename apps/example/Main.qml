@@ -9,7 +9,7 @@ ApplicationWindow {
     height: 350
 
     visible: true
-    title: qsTr("Hello World")
+    title: qsTr("Example")
 
     property bool showBackground: false
     property bool showBox: false
@@ -20,30 +20,6 @@ ApplicationWindow {
     rightPadding: 10
     topPadding: 10
     bottomPadding: 10
-
-    // menuBar: MenuBar {
-    //     Menu {
-    //         id: contextMenu
-
-    //         title: "My Menu$"
-    //         MenuItem {
-    //             id: cutItem
-    //             text: "Cut"
-    //         }
-    //         MenuItem {
-    //             id: copyItem
-    //             text: "Copy"
-    //         }
-    //         MenuItem {
-    //             text: "Paste"
-    //         }
-    //         MenuSeparator {}
-    //         MenuItem {
-    //             text: "Exit"
-    //             onClicked: Qt.quit()
-    //         }
-    //     }
-    // }
 
     Item {
         id: theItem

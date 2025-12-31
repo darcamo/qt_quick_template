@@ -7,7 +7,7 @@ target_link_libraries(qml_hot_reloader PRIVATE
   Qt6::Quick
   # components
   # componentsplugin
-  Reloader::Reloader
+  QmlHotReloader::QmlHotReloader
 )
 
 qt_add_qml_module(
@@ -17,8 +17,8 @@ qt_add_qml_module(
   VERSION
   1.0
   DEPENDENCIES  # Add modules you import to help with linting and qmlls
-  TARGET Reloader::Reloader
-  TARGET components
+  TARGET QmlHotReloader::QmlHotReloader
+  TARGET QmlHotReloader::Components
   QML_FILES
   Main.qml
   SOURCES
@@ -26,6 +26,13 @@ qt_add_qml_module(
   AppPaths.cpp
 )
 
+# The plugin created with qt_add_qml_module is a module library that is required
+# during the runtime of the application. Since module libraries cannot be
+# directly linked to an executable target in CMake, we explicitly declare a
+# dependency between the executable target and the plugin. This guarantees that
+# the plugin is built before the executable, ensuring it is available when the
+# executable is run.
+add_dependencies(qml_hot_reloader QmlHotReloader::QmlHotReloaderPlugin)
 
 install(
   TARGETS qml_hot_reloader
@@ -42,6 +49,9 @@ install(
 )
 
 if(INSTALL_QT)
+  # Note that qt.conf specifies a custom Prefix for Qt, but we only need this
+  # custom prefix when we are installing Qt alongside the qml_hot_reloader
+  # application
   install(FILES
     qt.conf
     DESTINATION ${CMAKE_INSTALL_BINDIR}

@@ -18,7 +18,7 @@ BasePage {
             item.text = Qt.binding(function () {
                 return root.buttonText;
             });
-            // We need to use the `connect` method of a signal
+            // We need to use the `connect` method of a signal to connect it with a handler
             item.clicked.connect(() => root.messagesTf.text = "The live button was clicked %1 times (%2)".arg(++root.numClicked).arg(new Date().toTimeString())); // qmllint disable missing-property
 
             item.padding = Qt.binding(function () {

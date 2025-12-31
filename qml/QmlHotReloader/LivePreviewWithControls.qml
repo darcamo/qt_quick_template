@@ -4,7 +4,7 @@ import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-import Components
+import QmlHotReloaderComponents
 
 FocusScope {
     id: root
