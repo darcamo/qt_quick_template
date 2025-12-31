@@ -1,3 +1,6 @@
+# Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
+# SPDX-License-Identifier: MIT
+
 set(CMAKE_FOLDER "Reloader QML Module")
 
 add_library(qml_hot_reloader_reloader_lib SHARED)

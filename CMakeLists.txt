@@ -1,3 +1,6 @@
+# Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
+# SPDX-License-Identifier: MIT
+
 cmake_minimum_required(VERSION 4.0)
 
 project(

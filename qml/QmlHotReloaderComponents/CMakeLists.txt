@@ -1,3 +1,5 @@
+# Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
+# SPDX-License-Identifier: MIT
 
 # Note: If the "qml_hot_reloader_components" library target is a shared library,
 # then a "qml_hot_reloader_componentsplugin" target will also be defined as a

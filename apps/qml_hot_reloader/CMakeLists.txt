@@ -1,3 +1,5 @@
+# Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
+# SPDX-License-Identifier: MIT
 
 qt_add_executable(qml_hot_reloader
   main.cpp

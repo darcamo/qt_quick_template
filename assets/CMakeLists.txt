@@ -1,3 +1,5 @@
+# Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
+# SPDX-License-Identifier: MIT
 
 qt_add_library(qml_hot_reloader_assets STATIC)
 

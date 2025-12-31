@@ -1,12 +1,14 @@
+// Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
+// SPDX-License-Identifier: MIT
+
 #include "Reloader.h"
 
-namespace Reloader {
-void Initialize()
-{
+namespace QmlHotReloader {
+void Initialize() {
     // We don't have any initialization logic yet.
 
-    // The importance of this function is to ensure the Reloader namespace is linked into the final binary. Just call it
-    // in the main function to make sure the linker does not drop the whole library.
+    // The importance of this function is to ensure the QmlHotReloader namespace is linked into the final binary. Just
+    // call it in the main function to make sure the linker does not drop the whole library.
 }
 
-} // namespace Reloader
+}  // namespace QmlHotReloader
