@@ -7,7 +7,6 @@
 LiveFileProvider::LiveFileProvider() {
     connect(&m_fileSystemWatcher, &QFileSystemWatcher::fileChanged, this, [this](const QString& path) {
         Q_UNUSED(path)
-        // qDebug() << "File " + path + " changed!";
         refresh();
     });
 }

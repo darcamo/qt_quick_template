@@ -104,7 +104,7 @@ install(
 # used in a consuming project with `find_package` call.
 install(
   EXPORT reloader_install
-  FILE ${PROJECT_NAME}Targets.cmake
+  FILE QmlHotReloaderTargets.cmake
   NAMESPACE QmlHotReloader::
   DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
   COMPONENT reloader

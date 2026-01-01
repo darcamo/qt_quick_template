@@ -14,6 +14,5 @@ EngineUtils::EngineUtils(QQmlEngine *engine, QObject *parent) : engine(engine), 
 void EngineUtils::clearQmlCache() {
     if(engine) {
         engine->clearComponentCache();
-        // qDebug() << "QML cache cleared";
     }
 }

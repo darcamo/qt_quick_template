@@ -4,8 +4,8 @@
 #pragma once
 
 #include <QObject>
-#include <QtQmlIntegration>
 #include <QQmlEngine>
+#include <QtQmlIntegration>
 
 class AppPaths : public QObject {
     Q_OBJECT
@@ -27,7 +27,7 @@ signals:
 
 protected:
     explicit AppPaths(QString filePath, QObject *parent = nullptr);
-    
+
 private:
     QString m_filePath;
     static AppPaths *s_instance;

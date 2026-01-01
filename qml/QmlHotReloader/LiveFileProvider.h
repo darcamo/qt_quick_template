@@ -31,7 +31,6 @@ public:
     QString filePath() const;
     QString errorText() const;
     void setFilePath(QString url);
-    // void setFilePath(QUrl url);
     bool isValid() const;
 
     Q_INVOKABLE void refresh();

@@ -30,7 +30,7 @@ AbstractButton {
 
     background: Rectangle {
         anchors.fill: parent
-        color: root.enabled ? (root.down ? root.activetedColor : root.hovered ? root.hoverColor : "transparent" ) : "transparent"
+        color: root.enabled ? (root.down ? root.activetedColor : root.hovered ? root.hoverColor : "transparent") : "transparent"
         radius: width / 2
     }
 }

@@ -82,9 +82,4 @@ ApplicationWindow {
     onHeightChanged: {
         adjustSize();
     }
-
-    // Component.onCompleted: {
-    //     width = root.implicitWidth;
-    //     height = root.implicitHeight;
-    // }
 }
