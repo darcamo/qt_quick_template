@@ -36,7 +36,7 @@ qt_add_qml_module(
   TARGET QmlHotReloader::QmlHotReloader
   QML_FILES
   Main.qml
-  BasePage.qml
+  StoryBook.qml
   TryCustomButton.qml
   TryIconButton.qml
 )

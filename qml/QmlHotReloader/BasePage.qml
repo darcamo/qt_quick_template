@@ -24,6 +24,9 @@ Item {
     property alias enableItem: livePreview.enableItem
     property alias showBox: livePreview.showBoundingBox
     property alias messagesTf: messagesTf
+    property alias preserveAspectRatio: livePreview.preserveAspectRatio
+    property alias showBackground: livePreview.showBackground
+    property alias backgroundColor: livePreview.backgroundColor
 
     readonly property alias item: livePreview.item
 
@@ -37,7 +40,7 @@ Item {
         RowLayout {
             id: rowLayout
             Layout.fillWidth: true
-            
+
             ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
                 LivePreview {

@@ -34,6 +34,8 @@ ApplicationWindow {
             anchors.fill: parent
 
             filePath: root.filePath
+            preserveAspectRatio: true
+
             focus: true
 
             onFitRequested: (w, h) => {

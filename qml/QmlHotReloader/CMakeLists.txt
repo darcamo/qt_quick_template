@@ -39,6 +39,10 @@ qt_add_qml_module(
   QML_FILES
     LivePreview.qml
     LivePreviewWithControls.qml
+    AspectRatioWrapper.qml
+    BasePage.qml
+    Details/BoundingBoxControl.qml
+    Details/BackgroundControl.qml
 )
 target_link_libraries(qml_hot_reloader_reloader_lib
   PRIVATE

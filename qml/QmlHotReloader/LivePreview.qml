@@ -14,12 +14,18 @@ Item {
     readonly property bool isReady: _loader.status === Loader.Ready
 
     required property string filePath
+    property alias preserveAspectRatio: aspectRatioWrapper.preserveAspectRatio
 
     property alias item: _loader.item
     property bool enableItem: true
 
     property bool showBoundingBox: false
+    property bool showWrapperBoundingBox: false
     property color boundingBoxColor: "red"
+    property color wrapperBoundingBoxColor: "blue"
+
+    property bool showBackground: false
+    property color backgroundColor: "#110000FF"
 
     implicitWidth: isFilePathValid ? _loader.implicitWidth : invalidIndicator.width
     implicitHeight: isFilePathValid ? _loader.implicitHeight : invalidIndicator.height
@@ -33,6 +39,13 @@ Item {
         onFileUriChanged: {
             EngineUtils.clearQmlCache();
         }
+    }
+
+    Rectangle {
+        id: background
+        anchors.fill: parent
+        color: root.backgroundColor
+        visible: root.showBackground
     }
 
     Rectangle {
@@ -63,22 +76,37 @@ Item {
         }
     }
 
-    Loader {
-        id: _loader
+    AspectRatioWrapper {
+        id: aspectRatioWrapper
         anchors.fill: parent
-        source: liveFileProvider.fileUri
 
-        onLoaded: root.loaded()
-        enabled: root.enableItem
+        contentItem: Loader {
+            id: _loader
+            // anchors.fill: parent
+            source: liveFileProvider.fileUri
+
+            onLoaded: root.loaded()
+            enabled: root.enableItem
+            Rectangle {
+                id: box
+                // Make the loaded item a parent, such that the border appears above it
+                parent: _loader.item // qmllint disable incompatible-type
+                anchors.fill: parent
+                color: "transparent"
+                border.color: root.boundingBoxColor
+                border.width: 2
+                visible: root.showBoundingBox
+            }
+        }
     }
 
     Rectangle {
-        id: box
+        id: wrapperBox
         anchors.fill: parent
         color: "transparent"
-        border.color: root.boundingBoxColor
+        border.color: root.wrapperBoundingBoxColor
         border.width: 2
-        visible: root.showBoundingBox
+        visible: root.showWrapperBoundingBox
     }
 
     function getLoaderStatus() {

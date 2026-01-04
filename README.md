@@ -79,7 +79,8 @@ This command opens a window similar to the one below:
 Any modifications to your `Circle.qml` file will be reflected immediately upon saving. The application provides several UI controls and keyboard shortcuts for interaction:
 
 - Toggle preserving aspect ratio (shortcut is the `a` key)
-- Toggle displaying a bounding box (shortcut is the `b` key)
+- Toggle displaying a bounding boxes (shortcuts are the `b` and `w` keys)
+- Toggle displaying a background (shortcut is the `g` key)
 - Fit the window to the implicit size of your component (shortcut is the `f` key)
 - Opening a different QML file (shortcut is the `o` key)
 - Quit the application (shortcut is the `q` key)

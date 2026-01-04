@@ -6,6 +6,8 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import Qt.labs.synchronizer
 
+import QmlHotReloader
+
 BasePage {
     id: root
 
