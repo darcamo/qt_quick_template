@@ -38,6 +38,11 @@ Item {
     // Signal emitted whenever the current page in the story book changes
     signal pageChanged
 
+    // Any child element added directly to the StoryBook is added to the "controls" layout. This is useful to allow
+    // easily adding more global controls (like theme settings, which are independent of the loaded page) to the
+    // StoryBook.
+    default property alias data: controls.children
+
     component BasePageLoader: Loader {
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -80,6 +85,7 @@ Item {
         }
 
         ColumnLayout {
+            id: controls
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignBottom
 
