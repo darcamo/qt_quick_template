@@ -29,6 +29,7 @@ Item {
     property alias backgroundColor: livePreview.backgroundColor
 
     readonly property alias item: livePreview.item
+    property alias livePreview: livePreview
 
     property Item controls: null
 

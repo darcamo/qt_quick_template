@@ -33,6 +33,8 @@ Item {
     property int topPadding: padding
     property int bottomPadding: padding
 
+    property int livePreviewPadding: 0
+
     // Signal emitted whenever the current page in the story book changes
     signal pageChanged
 
@@ -58,6 +60,9 @@ Item {
             });
             item.backgroundColor = Qt.binding(function () {
                 return root.backgroundColor;
+            });
+            item.livePreview.padding = Qt.binding(function () { // qmllint disable missing-property
+                return root.livePreviewPadding;
             });
         }
     }
@@ -136,6 +141,19 @@ Item {
                     enabled: root.expandItem
                     Synchronizer on checked {
                         property alias source: root.preserveAspectRatio
+                    }
+                }
+            }
+            RowLayout {
+                Label {
+                    text: "Padding"
+                }
+                Slider {
+                    Layout.fillWidth: true
+                    from: 0
+                    to: 30
+                    Synchronizer on value {
+                        property alias source: root.livePreviewPadding
                     }
                 }
             }
