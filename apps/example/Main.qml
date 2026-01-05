@@ -11,8 +11,8 @@ import QmlHotReloader
 ApplicationWindow {
     id: root
 
-    width: 600
-    height: 350
+    width: 800
+    height: 550
 
     minimumWidth: storyBook.implicitWidth
     minimumHeight: storyBook.implicitHeight

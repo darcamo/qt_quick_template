@@ -151,7 +151,7 @@ Item {
                 Slider {
                     Layout.fillWidth: true
                     from: 0
-                    to: 30
+                    to: 100
                     Synchronizer on value {
                         property alias source: root.livePreviewPadding
                     }
