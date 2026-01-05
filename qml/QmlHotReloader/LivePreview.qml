@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Controls
 
-Item {
+Control {
     id: root
 
     readonly property bool isFilePathValid: liveFileProvider.isValid
@@ -27,9 +27,6 @@ Item {
     property bool showBackground: false
     property color backgroundColor: "#110000FF"
 
-    implicitWidth: isFilePathValid ? _loader.implicitWidth : invalidIndicator.width
-    implicitHeight: isFilePathValid ? _loader.implicitHeight : invalidIndicator.height
-
     signal loaded
 
     LiveFileProvider {
@@ -41,72 +38,75 @@ Item {
         }
     }
 
-    Rectangle {
-        id: background
+    background: Rectangle {
         anchors.fill: parent
         color: root.backgroundColor
         visible: root.showBackground
     }
 
-    Rectangle {
-        id: invalidIndicator
-        anchors.centerIn: parent
-        width: 40
-        height: 40
-        radius: width / 4
-        color: "DarkRed"
-        visible: !root.isReady
+    contentItem: Item {
+        implicitWidth: root.isFilePathValid ? _loader.implicitWidth : invalidIndicator.width
+        implicitHeight: root.isFilePathValid ? _loader.implicitHeight : invalidIndicator.height
 
-        Text {
+        Rectangle {
+            id: invalidIndicator
             anchors.centerIn: parent
-            text: "!"
-            font.pointSize: parent.width / 2
-            color: "white"
-        }
+            width: 40
+            height: 40
+            radius: width / 4
+            color: "DarkRed"
+            visible: !root.isReady
 
-        MouseArea {
-            id: mouseArea
-            anchors.fill: parent
-            hoverEnabled: true
-        }
+            Text {
+                anchors.centerIn: parent
+                text: "!"
+                font.pointSize: parent.width / 2
+                color: "white"
+            }
 
-        ToolTip {
-            visible: mouseArea.containsMouse
-            text: root.getErrorTooltip()
-        }
-    }
-
-    AspectRatioWrapper {
-        id: aspectRatioWrapper
-        anchors.fill: parent
-
-        contentItem: Loader {
-            id: _loader
-            // anchors.fill: parent
-            source: liveFileProvider.fileUri
-
-            onLoaded: root.loaded()
-            enabled: root.enableItem
-            Rectangle {
-                id: box
-                // Make the loaded item a parent, such that the border appears above it
-                parent: _loader.item // qmllint disable incompatible-type
+            MouseArea {
+                id: mouseArea
                 anchors.fill: parent
-                color: "transparent"
-                border.color: root.boundingBoxColor
-                border.width: 2
-                visible: root.showBoundingBox
+                hoverEnabled: true
+            }
+
+            ToolTip {
+                visible: mouseArea.containsMouse
+                text: root.getErrorTooltip()
             }
         }
-    }
 
-    Rectangle {
-        id: wrapperBox
-        anchors.fill: parent
-        color: "transparent"
-        border.color: root.wrapperBoundingBoxColor
-        border.width: 2
-        visible: root.showWrapperBoundingBox
+        AspectRatioWrapper {
+            id: aspectRatioWrapper
+            anchors.fill: parent
+
+            contentItem: Loader {
+                id: _loader
+                source: liveFileProvider.fileUri
+
+                onLoaded: root.loaded()
+                enabled: root.enableItem
+                Rectangle {
+                    id: box
+                    // Make the loaded item a parent, such that the border appears above it
+                    parent: _loader.item // qmllint disable incompatible-type
+                    anchors.fill: parent
+                    color: "transparent"
+                    border.color: root.boundingBoxColor
+                    border.width: 2
+                    visible: root.showBoundingBox
+                }
+            }
+        }
+
+        Rectangle {
+            id: wrapperBox
+            anchors.fill: parent
+            color: "transparent"
+            border.color: root.wrapperBoundingBoxColor
+            border.width: 2
+            visible: root.showWrapperBoundingBox
+        }
     }
 
     function getLoaderStatus() {

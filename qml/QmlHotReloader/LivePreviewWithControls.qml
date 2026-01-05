@@ -51,6 +51,8 @@ FocusScope {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.alignment: Qt.AlignHCenter
+
+            padding: paddingSlider.value
         }
 
         ColumnLayout {
@@ -97,6 +99,20 @@ FocusScope {
                     }
                     Synchronizer on backgroundColor {
                         property alias source: root.backgroundColor
+                    }
+                }
+
+                RowLayout {
+                    Text {
+                        // Layout.fillWidth: true
+                        text: "Padding"
+                        // horizontalAlignment: Text.AlignHCenter
+                    }
+                    Slider {
+                        id: paddingSlider
+                        value: 0
+                        from: 0
+                        to: 20
                     }
                 }
 
