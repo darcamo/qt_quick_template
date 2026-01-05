@@ -78,8 +78,10 @@ Item {
 
             RowLayout {
                 Layout.fillWidth: true
+                spacing: 10
                 ComboBox {
                     id: componentCb
+                    Layout.fillWidth: true
                     Layout.preferredWidth: 200
                     Layout.preferredHeight: previousButton.height
                     model: root.model

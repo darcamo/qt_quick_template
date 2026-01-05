@@ -11,6 +11,9 @@ ApplicationWindow {
     readonly property int implicitWidth: topItem.implicitWidth + leftPadding + rightPadding
     readonly property int implicitHeight: topItem.implicitHeight + topPadding + bottomPadding
 
+    minimumWidth: implicitWidth
+    minimumHeight: implicitHeight
+
     property int padding: 5
 
     visible: true
@@ -38,50 +41,26 @@ ApplicationWindow {
 
             focus: true
 
-            onFitRequested: (w, h) => {
-                root.fit(w, h);
-            }
+            onFitRequested: root.fit()
 
             showControls: true
-
-            onShowControlsChanged: {
-                root.adjustSize();
-            }
         }
 
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Q) {
                 Qt.quit();
             } else if (event.key === Qt.Key_F) {
-                root.fit(topItem.implicitWidth, topItem.implicitHeight);
+                root.fit();
             }
         }
     }
 
-    function fit(w, h) {
-        width = w;
-        height = h;
+    function fit() {
+        root.width = root.implicitWidth;
+        root.height = root.implicitHeight;
     }
 
     function getFileNameWithoutPath(full_filename) {
         return full_filename.split('/').pop();
-    }
-
-    // Make sure the size of the window is large enough to contain the content
-    function adjustSize() {
-        if (root.width < root.implicitWidth) {
-            root.width = root.implicitWidth;
-        }
-        if (root.height < root.implicitHeight) {
-            root.height = root.implicitHeight;
-        }
-    }
-
-    onWidthChanged: {
-        adjustSize();
-    }
-
-    onHeightChanged: {
-        adjustSize();
     }
 }
