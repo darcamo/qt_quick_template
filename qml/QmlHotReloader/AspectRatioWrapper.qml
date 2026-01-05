@@ -14,8 +14,8 @@ Item {
         id: contentParent
         anchors.fill: parent
 
-        implicitWidth: contentItem ? contentItem.implicitWidth : 0
-        implicitHeight: contentItem ? contentItem.implicitHeight : 0
+        implicitWidth: root.contentItem ? root.contentItem.implicitWidth : 0
+        implicitHeight: root.contentItem ? root.contentItem.implicitHeight : 0
 
         property int originalWidth: 0
         property int originalHeight: 0

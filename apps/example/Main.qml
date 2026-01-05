@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick.Controls
+import QtQml  // For the Qt object
 
 import QmlHotReloader
 

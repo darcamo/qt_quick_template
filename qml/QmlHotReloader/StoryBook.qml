@@ -1,6 +1,8 @@
 // Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
 // SPDX-License-Identifier: MIT
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
