@@ -7,7 +7,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// import QmlHotReloader
+import QmlHotReloader
 
 ApplicationWindow {
     id: root
@@ -18,7 +18,7 @@ ApplicationWindow {
     visible: true
     title: qsTr("StoryBook")
 
-    property var model: ["TryCustomButton", "TryIconButton"]
+    property var model: [Qt.resolvedUrl("TryCustomButton.qml"), Qt.resolvedUrl("TryIconButton.qml")]
 
     StoryBook {
         id: storyBook

@@ -69,7 +69,7 @@ Item {
         anchors.leftMargin: root.leftPadding
 
         BasePageLoader {
-            source: "%1.qml".arg(componentCb.currentText)
+            source: componentCb.currentText
         }
 
         ColumnLayout {

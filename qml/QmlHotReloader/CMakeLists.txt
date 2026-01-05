@@ -40,6 +40,7 @@ qt_add_qml_module(
     LivePreview.qml
     LivePreviewWithControls.qml
     AspectRatioWrapper.qml
+    StoryBook.qml
     BasePage.qml
     Details/BoundingBoxControl.qml
     Details/BackgroundControl.qml
