@@ -93,7 +93,6 @@ Item {
             TextArea {
                 id: messagesTf
                 Layout.fillWidth: true
-                Layout.preferredHeight: 40
                 readOnly: true
             }
         }
