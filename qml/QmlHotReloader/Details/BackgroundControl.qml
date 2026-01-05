@@ -40,6 +40,7 @@ Item {
             ColorDialog {
                 id: colorDialog
                 onAccepted: root.backgroundColor = selectedColor
+                options: ColorDialog.ShowAlphaChannel
             }
         }
     }
