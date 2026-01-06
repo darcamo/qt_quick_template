@@ -47,7 +47,7 @@ qt_add_qml_module(
 #
 # NOTE: This is getting the folder during build time.
 target_compile_definitions(example PUBLIC
-    COMPONENTS_FOLDER="$<TARGET_FILE_DIR:QmlHotReloader::Components>"
+  COMPONENTS_FOLDER="${CMAKE_CURRENT_LIST_DIR}/../../qml/QmlHotReloaderComponents/"
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1. If
