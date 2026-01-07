@@ -50,6 +50,9 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.fillWidth: root.expandItem
                     Layout.fillHeight: root.expandItem
+
+                    Layout.maximumWidth: root.width - controlsParent.implicitWidth - rowLayout.spacing
+
                     enabled: root.enableItem
 
                     filePath: root.filePath

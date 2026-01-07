@@ -14,8 +14,8 @@ ApplicationWindow {
     width: 800
     height: 550
 
-    minimumWidth: storyBook.implicitWidth
-    minimumHeight: storyBook.implicitHeight
+    minimumWidth: Math.min(storyBook.implicitWidth, 1000)
+    minimumHeight: Math.min(storyBook.implicitHeight, 600)
 
     visible: true
     title: qsTr("StoryBook")
