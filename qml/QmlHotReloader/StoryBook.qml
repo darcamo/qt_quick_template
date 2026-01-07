@@ -19,6 +19,7 @@ Item {
     focus: true
 
     required property var model
+    property string baseFolder: ""
 
     property bool showBackground: false
     property color backgroundColor: "#11FF0000"
@@ -43,7 +44,7 @@ Item {
     // StoryBook.
     default property alias data: controls.children
 
-    component BasePageLoader: Loader {
+    component BasePageLoader: LivePreview {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.alignment: Qt.AlignVCenter
@@ -81,7 +82,7 @@ Item {
         anchors.leftMargin: root.leftPadding
 
         BasePageLoader {
-            source: componentCb.currentText
+            filePath: root.baseFolder.length > 0 ? "%1/%2".arg(root.baseFolder).arg(componentCb.currentText) : componentCb.currentText
         }
 
         ColumnLayout {

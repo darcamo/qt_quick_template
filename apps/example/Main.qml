@@ -20,10 +20,11 @@ ApplicationWindow {
     visible: true
     title: qsTr("StoryBook")
 
-    property var model: [Qt.resolvedUrl("TryCustomButton.qml"), Qt.resolvedUrl("TryIconButton.qml")]
+    property var model: ["TryCustomButton.qml", "TryIconButton.qml"]
 
     StoryBook {
         id: storyBook
         model: root.model
+        baseFolder: STORYBOOK_FOLDER
     }
 }

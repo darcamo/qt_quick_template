@@ -1,8 +1,8 @@
 # Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
 # SPDX-License-Identifier: MIT
 
-qt_add_executable(example main.cpp)
-target_link_libraries(example
+qt_add_executable(storybook_example main.cpp)
+target_link_libraries(storybook_example
   PRIVATE
   QmlHotReloader::Components
   QmlHotReloader::QmlHotReloader
@@ -16,12 +16,12 @@ target_link_libraries(example
 # dependency between the executable target and the plugin. This guarantees that
 # the plugin is built before the executable, ensuring it is available when the
 # executable is run.
-add_dependencies(example QmlHotReloader::QmlHotReloaderPlugin)
+add_dependencies(storybook_example QmlHotReloader::QmlHotReloaderPlugin)
 
-set_target_properties(example PROPERTIES FOLDER "app")
+set_target_properties(storybook_example PROPERTIES FOLDER "app")
 
 qt_add_qml_module(
-  example
+  storybook_example
   URI
   app
   VERSION
@@ -46,15 +46,18 @@ qt_add_qml_module(
 # actually hard-coding those paths in the source code.
 #
 # NOTE: This is getting the folder during build time.
-target_compile_definitions(example PUBLIC
+target_compile_definitions(storybook_example PUBLIC
   COMPONENTS_FOLDER="${CMAKE_CURRENT_LIST_DIR}/../../qml/QmlHotReloaderComponents/"
+)
+target_compile_definitions(storybook_example PUBLIC
+  STORYBOOK_FOLDER="${CMAKE_CURRENT_LIST_DIR}"
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1. If
 # you are developing for iOS or macOS you should consider setting an explicit,
 # fixed bundle identifier manually though.
 set_target_properties(
-  example
+  storybook_example
   PROPERTIES
     # MACOSX_BUNDLE_GUI_IDENTIFIER com.example.example
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
@@ -77,7 +80,7 @@ set_target_properties(
 
 
 install(
-  TARGETS example
+  TARGETS storybook_example
   BUNDLE DESTINATION .
   LIBRARY
     DESTINATION ${CMAKE_INSTALL_LIBDIR}

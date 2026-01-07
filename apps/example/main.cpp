@@ -53,6 +53,7 @@ int main(int argc, char *argv[]) {
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
     engine.rootContext()->setContextProperty("COMPONENTS_FOLDER", COMPONENTS_FOLDER);
+    engine.rootContext()->setContextProperty("STORYBOOK_FOLDER", STORYBOOK_FOLDER);
     engine.loadFromModule("app", "Main");
     // engine.load(QUrl("qrc:/qt/qml/app/Main.qml"));
 
