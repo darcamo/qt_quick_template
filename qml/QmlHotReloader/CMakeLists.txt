@@ -42,6 +42,7 @@ qt_add_qml_module(
     AspectRatioWrapper.qml
     StoryBook.qml
     BasePage.qml
+    PreviewWindow.qml
     Details/BoundingBoxControl.qml
     Details/BackgroundControl.qml
 )
