@@ -20,6 +20,7 @@ Item {
 
     // Note: The value set in `filePath` needs to be an absolute path
     required property string filePath
+    property string baseFolder: ""
 
     property alias enableItem: livePreview.enableItem
     property alias showBox: livePreview.showBoundingBox
@@ -52,6 +53,8 @@ Item {
                     enabled: root.enableItem
 
                     filePath: root.filePath
+                    baseFolder: root.baseFolder
+
                     onLoaded: root.loaded()
                 }
                 Label {

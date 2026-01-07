@@ -24,6 +24,7 @@ ApplicationWindow {
     bottomPadding: padding
 
     property string filePath
+    property string baseFolder
     property alias item: livePreviewControl.item
 
     signal loaded
@@ -39,6 +40,7 @@ ApplicationWindow {
             anchors.fill: parent
 
             filePath: root.filePath
+            baseFolder: root.baseFolder
             preserveAspectRatio: true
 
             focus: true

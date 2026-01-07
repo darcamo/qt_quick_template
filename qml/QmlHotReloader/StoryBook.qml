@@ -82,7 +82,8 @@ Item {
         anchors.leftMargin: root.leftPadding
 
         BasePageLoader {
-            filePath: root.baseFolder.length > 0 ? "%1/%2".arg(root.baseFolder).arg(componentCb.currentText) : componentCb.currentText
+            filePath: componentCb.currentText
+            baseFolder: root.baseFolder
         }
 
         ColumnLayout {

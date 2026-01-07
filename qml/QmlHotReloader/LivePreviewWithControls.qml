@@ -26,6 +26,7 @@ FocusScope {
     property alias backgroundColor: livePreview.backgroundColor
 
     property alias filePath: livePreview.filePath
+    property alias baseFolder: livePreview.baseFolder
     property alias item: livePreview.item
 
     implicitWidth: topLayout.implicitWidth
@@ -36,7 +37,10 @@ FocusScope {
 
     FileDialog {
         id: fileDialog
-        onAccepted: root.filePath = selectedFile
+        onAccepted: {
+            root.filePath = selectedFile;
+            root.baseFolder = "";
+        }
     }
 
     RowLayout {

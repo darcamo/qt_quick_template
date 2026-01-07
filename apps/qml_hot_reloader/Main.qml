@@ -5,6 +5,7 @@ import QmlHotReloader
 
 PreviewWindow {
     filePath: AppPaths.filePath
+    // baseFolder: ""
     visible: true
 
     // // We can modify the loaded item

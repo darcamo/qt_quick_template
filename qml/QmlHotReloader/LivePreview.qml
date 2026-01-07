@@ -12,8 +12,11 @@ Control {
     readonly property alias fileProviderErrorText: liveFileProvider.errorText
     readonly property string loaderStatus: getLoaderStatus()
     readonly property bool isReady: _loader.status === Loader.Ready
+    readonly property string fullFilePath: baseFolder.length > 0 ? "%1/%2".arg(baseFolder).arg(filePath) : filePath
 
     required property string filePath
+    property string baseFolder: ""
+
     property alias preserveAspectRatio: aspectRatioWrapper.preserveAspectRatio
 
     property alias item: _loader.item
@@ -31,7 +34,7 @@ Control {
 
     LiveFileProvider {
         id: liveFileProvider
-        filePath: root.filePath
+        filePath: root.fullFilePath
 
         onFileUriChanged: {
             EngineUtils.clearQmlCache();
@@ -135,7 +138,7 @@ Control {
         }
 
         if (!root.isReady) {
-            return "Cannot parse file %1".arg(root.filePath);
+            return "Cannot parse file %1".arg(root.fullFilePath);
         }
 
         return "";
