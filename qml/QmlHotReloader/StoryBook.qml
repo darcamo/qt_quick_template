@@ -82,6 +82,7 @@ Item {
         anchors.leftMargin: root.leftPadding
 
         BasePageLoader {
+            id: basePageLoader
             filePath: componentCb.currentText
             baseFolder: root.baseFolder
         }
@@ -112,7 +113,13 @@ Item {
                 Button {
                     id: nextButton
                     text: "Next"
+                    Layout.rightMargin: 20
                     onClicked: root.nextComponent()
+                }
+                Button {
+                    id: refreshButton
+                    text: "Refresh"
+                    onClicked: basePageLoader.refresh()
                 }
             }
             RowLayout {
