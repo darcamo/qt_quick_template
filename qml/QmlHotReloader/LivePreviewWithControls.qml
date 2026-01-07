@@ -53,6 +53,8 @@ FocusScope {
             Layout.alignment: Qt.AlignHCenter
 
             padding: paddingSlider.value
+
+            onLoaded: root.loaded()
         }
 
         ColumnLayout {
@@ -103,7 +105,7 @@ FocusScope {
                 }
 
                 RowLayout {
-                    Text {
+                    Label {
                         // Layout.fillWidth: true
                         text: "Padding"
                         // horizontalAlignment: Text.AlignHCenter
