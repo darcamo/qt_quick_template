@@ -163,3 +163,52 @@ install(
 # The benefit of this method is that it does not require computing
 # runtime dependencies, unlike the "install(RUNTIME_DEPENDENCY_SET ...
 # )" command.
+
+
+
+# Note: You do not need to install the QML sources to use QmlHotReloader, since
+# everything is inside the library binary (using the Qt resource system). The
+# only reason you might want to install the sources is to help the QML language
+# server when you are developing in a project using QmlHotReloader.
+#
+# However, for this to actually work you will need a manual step in your
+# consuming project. Just create a `.qmlls.ini` file at the root of your project
+# with the content below
+#
+#     [General]
+#     no-cmake-calls=false
+#     buildDir="<path-to-your-build-folder>"
+#     importPaths="<path-where-QmlHotReloader-was-installed>/qml/"
+#
+# With this, the QML language server will have all the necessary information for
+# completions to work correctly.
+# Note: This was tested with Qt 6.10.1. See this interesting ticket in Qt Bug Tracker
+# https://qt-project.atlassian.net/browse/QTBUG-137199
+# Other interesting tickets
+# https://qt-project.atlassian.net/browse/QTBUG-141705
+option(INSTALL_QML_SOURCES "Install QML source code to help the QML languiage server on consuming projects" ON)
+if(INSTALL_QML_SOURCE)
+  # Destination where the soruces will be installed (relative to CMAKE_INSTALL_PREFIX)
+  set(_qml_sources_destination "qml/QmlHotReloader")
+
+  install(
+    FILES
+      "${CMAKE_CURRENT_BINARY_DIR}/qmldir"
+      "${CMAKE_CURRENT_BINARY_DIR}/qml_hot_reloader_reloader_lib.qmltypes"
+    DESTINATION ${_qml_sources_destination}
+    COMPONENT reloader
+    PERMISSIONS OWNER_READ
+                GROUP_READ
+                WORLD_READ
+  )
+
+  install(
+    DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/"
+    DESTINATION ${_qml_sources_destination}
+    COMPONENT reloader
+    FILES_MATCHING REGEX ".*\\.qml$"
+    PERMISSIONS OWNER_READ
+                GROUP_READ
+                WORLD_READ
+  )
+endif()
