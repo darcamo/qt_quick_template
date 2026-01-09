@@ -117,15 +117,15 @@ install(
 )
 
 configure_package_config_file(
-  "${CMAKE_CURRENT_LIST_DIR}/ReloaderConfig.cmake.in"
-  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+  "${CMAKE_CURRENT_LIST_DIR}/QmlHotReloaderConfig.cmake.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/QmlHotReloaderConfig.cmake"
   INSTALL_DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
   NO_SET_AND_CHECK_MACRO
   NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
 
 write_basic_package_version_file(
-  "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+  "${CMAKE_CURRENT_BINARY_DIR}/QmlHotReloaderConfigVersion.cmake"
   # # If not included, CMAKE_PROJECT_VERSION is used by default
   # VERSION ${CMAKE_PROJECT_VERSION}
   COMPATIBILITY SameMajorVersion
@@ -133,8 +133,8 @@ write_basic_package_version_file(
 
 install(
   FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
-    "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/QmlHotReloaderConfig.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/QmlHotReloaderConfigVersion.cmake"
   DESTINATION "${RELOADER_INSTALL_CMAKEDIR}"
   COMPONENT reloader
 )
