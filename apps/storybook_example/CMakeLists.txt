@@ -36,21 +36,10 @@ qt_add_qml_module(
   TARGET QmlHotReloader::QmlHotReloader
   QML_FILES
   Main.qml
-  TryCustomButton.qml
-  TryIconButton.qml
 )
 
-# Add a compiler definition with the folder that has the `components` target. We
-# can use this later to create a context property with this information, which
-# allow us to specify the absolute paths of the components that we need, without
-# actually hard-coding those paths in the source code.
-#
-# NOTE: This is getting the folder during build time.
 target_compile_definitions(storybook_example PUBLIC
-  COMPONENTS_FOLDER="${CMAKE_CURRENT_LIST_DIR}/../../qml/QmlHotReloaderComponents/"
-)
-target_compile_definitions(storybook_example PUBLIC
-  STORYBOOK_FOLDER="${CMAKE_CURRENT_LIST_DIR}"
+  STORYBOOK_FOLDER="${CMAKE_CURRENT_LIST_DIR}/storybook_files/"
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1. If

@@ -5,8 +5,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 
-import QmlHotReloader
-
 Item {
     id: root
 

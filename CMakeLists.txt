@@ -32,7 +32,7 @@ endif()
 add_subdirectory(assets)
 
 # Custom QML Modules
-add_subdirectory(qml)
+add_subdirectory(src)
 
 if(_IS_TOP_LEVEL)
   # An app with module and using the custom qml modules
