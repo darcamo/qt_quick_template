@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 4.0)
 
 project(
-  QmlHotReloader
+  QmlTools
   VERSION 0.1
   LANGUAGES CXX)
 
@@ -27,6 +27,11 @@ else()
   # add_subdirectory of fetch content
   set(_IS_TOP_LEVEL FALSE)
 endif()
+
+include(CTest)
+
+# We will need this for creating the install rules
+include(CMakePackageConfigHelpers)
 
 # Add the assets resources
 add_subdirectory(assets)

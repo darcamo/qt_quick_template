@@ -1,13 +1,18 @@
 
-# QML Hot Reloader
+# QmlTools
 
-A non-intrusive tool for hot reloading QML files.
+Some tools to help working with QML code.
 
-The `qml_hot_reloader` application enables you to view and interact with QML files, similar to the `qml` tool provided by Qt, but with the added benefit of automatic reloading when files are modified on disk.
+The `qml_hot_reloader` application enables you to view and interact with QML files, similar to the `qml` tool provided
+by Qt, but with the added benefit of automatic reloading when files are modified on disk. The `qml_storybook`
+application allows creating a simple story book for QML components.
+
+However, it's also possible to use the code here build your own hot reloader or storybook applications, where you can
+also include C++ code, including linking with your own libraries.
 
 ## Installation
 
-To install the `qml_hot_reloader`, follow these steps:
+To install the package, follow these steps:
 
 1. Clone this repository.
 2. Run CMake to configure the project.
@@ -41,9 +46,7 @@ cmake . -DINSTALL_QT=ON --preset release
 Then, build and install the application as previously described.
 
 
-## Usage
-
-### As a standalone application
+## Using `qml_hot_reloader`
 
 To use `qml_hot_reloader` as a standalone application, run:
 
@@ -90,7 +93,7 @@ You can resize the window to observe how your component adapts to size changes.
 
 ### Wrapping your QML component
 
-To modify component properties, create a wrapper QML file that includes your component, sets the desired properties, and pass this wrapper to the `qml_hot_reloader`. However, changes to the custom component itself won't trigger a reload. To address this, use the `QmlHotReloader` module's `LivePreview` component to load your component instead of including it directly.
+To modify component properties, you can create a wrapper QML file that includes your custom component, sets the desired properties, and then pass this wrapper to the `qml_hot_reloader` instead of your original QML file. However, changes to your custom component won't trigger a reload., only changes to the wrapper file. To address this, use the `QmlTools.HotReloader` module's `LivePreview` component to load your component instead of including it directly.
 
 For example, consider a `CustomButton` component with the following code:
 
@@ -125,7 +128,7 @@ AbstractButton {
 The wrapper QML code could look like this:
 
 ```qml
-import QmlHotReloader
+import QmlTools.HotReloader
 import QtQuick
 
 Item {
@@ -162,11 +165,17 @@ To create a binding, such as between the button text and the `numClicked` proper
 
 
 
-### Create your own hot loader application
+### Creating your own hot loader application
 
 Alternatively, you can bypass the `qml_hot_reloader` application entirely and use the `LivePreview` component directly in your own application. This approach offers maximum flexibility, allowing you to create a custom application to preview components, add controls to modify component properties, and integrate with existing C++ code. You could even develop an application that serves as a storybook for your custom QML components. The `example` application in this repository demonstrates this concept, as shown in the screenshot below.
 
 ![preview-of-red-circle](screenshots/Example-application.png)
 
 
-To use the `LivePreview` component, you must import the `QmlHotReloader` module in your QML files. This can be achieved by linking your executable target with the `QmlHotReloader::QmlHotReloader` target. There are several ways to make this target available in your project. If you have already installed `qml_hot_reloader`, simply add `find_package(QmlHotReloader REQUIRED)` to your `CMakeLists.txt` file. If you installed it in a custom location, you may need to adjust the `CMAKE_PREFIX_PATH`. Alternatively, you can include this repository in your project by adding it as a git submodule or using CMake FetchContent. Then, use `add_subdirectory` to integrate it with your build. In either case, you will be able to link to the `QmlHotReloader::QmlHotReloader` target and import the `QmlHotReloader` module in your QML files.
+To use the `LivePreview` component, you must import the `QmlTools.HotReloader` module in your QML files. This can be achieved by linking your executable target with the `QmlTools::HotReloader` target. There are several ways to make this target available in your project. If you have already installed `qml_hot_reloader`, simply add `find_package(QmlHotReloader REQUIRED)` to your `CMakeLists.txt` file. If you installed it in a custom location, you may need to adjust the `CMAKE_PREFIX_PATH`. Alternatively, you can include this repository in your project by adding it as a git submodule or using CMake FetchContent. Then, use `add_subdirectory` to integrate it with your build. In either case, you will be able to link to the `QmlTools::HotReloader` target and import the `QmlTools.HotReloader` module in your QML files.
+
+
+## Using `qml_storybook`
+
+TODO
+

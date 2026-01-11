@@ -15,29 +15,13 @@
 
 #include "AppPaths.h"
 
-#include <iostream>
+#include "QmlTools/HotReloader/init.h"
+#include "QmlTools/internal/helper_functions.h"
 
-void printResources(const QString &path = ":/", const QStringList &ignorePaths = QStringList()) {
-    // Check if the current path is in the ignore list
-    if(ignorePaths.contains(path)) {
-        return;
-    }
+int main(int argc, char* argv[])
+{
+    QmlTools::initialize();
 
-    QDir dir(path);
-    qDebug() << "Contents of" << path << ":";
-
-    // List files
-    foreach(const QString &file, dir.entryList(QDir::Files)) {
-        qDebug() << " File:" << path + file;
-    }
-
-    // Recursively list subdirectories
-    foreach(const QString &subDir, dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
-        printResources(path + subDir + "/", ignorePaths);
-    }
-}
-
-int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
 
     QCommandLineParser parser;
@@ -47,11 +31,11 @@ int main(int argc, char *argv[]) {
 
     QCommandLineOption importPathOption(QStringList() << "I"
                                                       << "import-path",
-                                        QCoreApplication::translate("main", "Additional import path for QML modules."),
-                                        QCoreApplication::translate("main", "import-path"));
+        QCoreApplication::translate("main", "Additional import path for QML modules."),
+        QCoreApplication::translate("main", "import-path"));
     parser.addOption(importPathOption);
 
-    // printResources(":/", {":/qt-project.org/", ":/qpdf/"});
+    printResources(":/", { ":/qt-project.org/", ":/qpdf/" });
 
     QQmlApplicationEngine engine;
     QObject::connect(
@@ -62,7 +46,7 @@ int main(int argc, char *argv[]) {
     parser.process(app);
 
     const QStringList args = parser.positionalArguments();
-    for(const QString &importPath : parser.values(importPathOption)) {
+    for (const QString& importPath : parser.values(importPathOption)) {
         qDebug() << "Adding import path:" << importPath;
         engine.addImportPath(importPath);
     }

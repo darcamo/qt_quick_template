@@ -1,9 +1,0 @@
-@PACKAGE_INIT@
-
-include("${CMAKE_CURRENT_LIST_DIR}/QmlHotReloaderTargets.cmake")
-
-# The Professional CMake book mentions this check is largely redundant
-# when using imported targets, since we should perform the checks
-# ourselves (if all required components exist) and only define the
-# imported targets if we have all requirements satisfied.
-check_required_components(Reloader)

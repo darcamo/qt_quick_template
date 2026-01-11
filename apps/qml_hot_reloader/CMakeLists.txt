@@ -9,23 +9,22 @@ target_link_libraries(qml_hot_reloader PRIVATE
   Qt6::Quick
   # components
   # componentsplugin
-  QmlHotReloader::QmlHotReloader
+  QmlTools::HotReloader
+  QmlTools::Utilities
 )
 
 qt_add_qml_module(
   qml_hot_reloader
-  URI
-  app
-  VERSION
-  1.0
+  URI app
+  VERSION 1.0
   DEPENDENCIES  # Add modules you import to help with linting and qmlls
-  TARGET QmlHotReloader::QmlHotReloader
-  TARGET QmlHotReloader::Components
+    TARGET QmlTools::HotReloader
+    TARGET QmlTools::Components
   QML_FILES
-  Main.qml
+    Main.qml
   SOURCES
-  AppPaths.h
-  AppPaths.cpp
+    AppPaths.h
+    AppPaths.cpp
 )
 
 # The plugin created with qt_add_qml_module is a module library that is required
@@ -34,7 +33,7 @@ qt_add_qml_module(
 # dependency between the executable target and the plugin. This guarantees that
 # the plugin is built before the executable, ensuring it is available when the
 # executable is run.
-add_dependencies(qml_hot_reloader QmlHotReloader::QmlHotReloaderPlugin)
+# add_dependencies(qml_hot_reloader QmlTools::HotReloaderPlugin)
 
 install(
   TARGETS qml_hot_reloader
@@ -49,20 +48,3 @@ install(
     DESTINATION ${CMAKE_INSTALL_BINDIR}
     COMPONENT cli
 )
-
-if(INSTALL_QT)
-  # Note that qt.conf specifies a custom Prefix for Qt, but we only need this
-  # custom prefix when we are installing Qt alongside the qml_hot_reloader
-  # application
-  install(FILES
-    qt.conf
-    DESTINATION ${CMAKE_INSTALL_BINDIR}
-    COMPONENT cli
-  )
-
-  install(RUNTIME_DEPENDENCY_SET QmlViewerDependencies
-    COMPONENT cli
-    POST_EXCLUDE_REGEXES ".*" # First, exclude everything
-    POST_INCLUDE_REGEXES "Qt/.*" # Then, include only Qt libraries
-  )
-endif()

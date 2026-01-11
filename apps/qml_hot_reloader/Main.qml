@@ -1,7 +1,7 @@
 // Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
 // SPDX-License-Identifier: MIT
 
-import QmlHotReloader
+import QmlTools.HotReloader
 
 PreviewWindow {
     filePath: AppPaths.filePath

@@ -1,7 +1,7 @@
 // Copyright (C) 2025 Darlan Cavalcante Moreira <darcamo@gmail.com>
 // SPDX-License-Identifier: MIT
 
-import QmlHotReloader
+import QmlTools.HotReloader
 import QtQuick
 
 Item {
@@ -15,7 +15,7 @@ Item {
     LivePreview {
         id: livePreview
         anchors.fill: parent
-        filePath: "/home/darlan/git_files/qml_hot_reloader/src/QmlHotReloaderComponents/CustomButton.qml"
+        filePath: "/home/moreirad/git_files/qml_hot_reloader/src/QmlTools/Components/CustomButton.qml"
         onLoaded: {
             // `item` is the component loaded by the Livepreview
             item.text = Qt.binding(function () {

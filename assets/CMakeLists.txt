@@ -16,4 +16,4 @@ qt_add_resources(
   icons/settings.svg
 )
 
-add_library(QmlHotReloader::Assets ALIAS qml_hot_reloader_assets)
+add_library(QmlTools::Assets ALIAS qml_hot_reloader_assets)
